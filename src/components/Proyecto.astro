@@ -1,0 +1,184 @@
+---
+import type { Proyecto } from "../data/site";
+
+interface Props {
+  proyecto: Proyecto;
+  destacado?: boolean;
+}
+
+const { proyecto: p, destacado = false } = Astro.props;
+const [principal, ...resto] = p.enlaces;
+---
+
+<article class:list={["proyecto", { destacado }]} id={p.id}>
+  <header class="encabezado">
+    <h3>{p.nombre}</h3>
+    <p class="tipo">{p.tipo}</p>
+  </header>
+
+  <div class="cuerpo">
+    {
+      p.imagen && (
+        <img class="captura" src={p.imagen.src} alt={p.imagen.alt} loading="lazy" />
+      )
+    }
+
+    <p class="descripcion">{p.descripcion}</p>
+
+    {
+      p.miParte && (
+        <p class="mi-parte">
+          <strong>Mi parte:</strong> {p.miParte}
+        </p>
+      )
+    }
+
+    {
+      p.puntos.length > 0 && (
+        <ul class="puntos">
+          {p.puntos.map((punto) => (
+            <li>{punto}</li>
+          ))}
+        </ul>
+      )
+    }
+
+    {
+      p.tecnologias.length > 0 && (
+        <ul class="tecnologias" aria-label="Tecnologías">
+          {p.tecnologias.map((t) => (
+            <li>{t}</li>
+          ))}
+        </ul>
+      )
+    }
+
+    {
+      principal && (
+        <div class="enlaces">
+          <a class="boton" href={principal.url} target="_blank" rel="noopener noreferrer">
+            {principal.texto}
+            <span class="sr-only"> (se abre en otra pestaña)</span>
+          </a>
+          {resto.map((e) => (
+            <a class="enlace" href={e.url} target="_blank" rel="noopener noreferrer">
+              {e.texto}
+              <span class="sr-only"> (se abre en otra pestaña)</span>
+            </a>
+          ))}
+        </div>
+      )
+    }
+
+    {p.aviso && <p class="aviso">{p.aviso}</p>}
+  </div>
+</article>
+
+<style>
+  .proyecto {
+    display: grid;
+    gap: 1.25rem;
+    padding-block: 2.5rem;
+    border-top: 2px solid var(--ink);
+  }
+
+  .encabezado h3 {
+    font-size: clamp(1.9rem, 4vw, 2.4rem);
+    letter-spacing: -0.03em;
+  }
+
+  .destacado .encabezado h3 {
+    font-size: clamp(2.3rem, 5.5vw, 3.4rem);
+  }
+
+  .tipo {
+    margin-top: 0.6rem;
+    color: var(--ink-2);
+    font-size: 0.98rem;
+    line-height: 1.45;
+  }
+
+  .cuerpo {
+    display: grid;
+    gap: 1.25rem;
+    max-width: 40rem;
+  }
+
+  .captura {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+  }
+
+  .descripcion {
+    font-size: 1.15rem;
+    line-height: 1.6;
+  }
+
+  .mi-parte {
+    padding: 0.9rem 1rem;
+    border-left: 4px solid var(--accent);
+    background: var(--surface);
+  }
+
+  .puntos {
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .puntos li {
+    position: relative;
+    padding-left: 1.4rem;
+  }
+
+  .puntos li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.72em;
+    width: 0.7rem;
+    height: 2px;
+    background: var(--accent);
+  }
+
+  .tecnologias {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .tecnologias li {
+    padding: 0.2rem 0.7rem;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--surface);
+    font-size: 0.92rem;
+    line-height: 1.5;
+  }
+
+  .enlaces {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.9rem 1.5rem;
+    margin-top: 0.25rem;
+  }
+
+  .aviso {
+    color: var(--ink-2);
+    font-size: 0.92rem;
+    line-height: 1.5;
+  }
+
+  @media (min-width: 56rem) {
+    .proyecto {
+      grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
+      gap: 3rem;
+    }
+
+    .destacado {
+      grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+    }
+  }
+</style>
