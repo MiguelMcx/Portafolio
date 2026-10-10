@@ -1,4 +1,25 @@
-/* ---------- Colores y tipografía ---------- */
+@import "tailwindcss";
+
+/* ---------- Tema: fuentes, punto de corte y colores como utilidades ---------- */
+@theme {
+  --font-display: "Bricolage Grotesque Variable", "Hanken Grotesk Variable", system-ui, sans-serif;
+  --font-texto: "Hanken Grotesk Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --breakpoint-ancho: 56rem;
+}
+
+/* Los colores apuntan a las variables de abajo, así el modo oscuro solo cambia las variables */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-foco: var(--foco);
+}
+
+/* ---------- Variables de color (claro, oscuro automático y oscuro manual) ---------- */
 :root {
   color-scheme: light;
   --bg: #eef3f6;
@@ -9,9 +30,6 @@
   --accent: #f39200;
   --on-accent: #0b2a40;
   --foco: #0b2a40;
-
-  --display: "Bricolage Grotesque Variable", "Hanken Grotesk Variable", system-ui, sans-serif;
-  --texto: "Hanken Grotesk Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -37,141 +55,89 @@
 }
 
 /* ---------- Base ---------- */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
+@layer base {
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
 
-html {
-  -webkit-text-size-adjust: 100%;
-}
+  body {
+    @apply bg-bg font-texto text-[1.0625rem] leading-[1.65] text-ink;
+    text-rendering: optimizeLegibility;
+  }
 
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-bold leading-[1.05] tracking-[-0.02em] text-balance;
+  }
+
+  h2 {
+    @apply text-[clamp(2rem,4.5vw,2.9rem)] tracking-[-0.03em];
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--foco);
+    outline-offset: 3px;
+    border-radius: 2px;
   }
 }
 
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font-family: var(--texto);
-  font-size: 1.0625rem;
-  line-height: 1.65;
-  text-rendering: optimizeLegibility;
+/* ---------- Piezas que se repiten en varias partes de la web ---------- */
+@layer components {
+  .contenedor {
+    width: min(100% - 2rem, 68rem);
+    margin-inline: auto;
+  }
+
+  .seccion {
+    padding-block: clamp(3.5rem, 8vw, 6.5rem);
+  }
+
+  .boton,
+  .boton-sec {
+    @apply inline-flex min-h-[2.9rem] items-center rounded-full border-2 border-ink px-[1.4rem] py-[0.55rem] font-display text-base font-semibold no-underline transition-colors duration-150;
+  }
+
+  .boton {
+    @apply border-accent bg-accent text-on-accent hover:border-ink hover:bg-ink hover:text-bg;
+  }
+
+  .boton-sec {
+    @apply bg-transparent text-ink hover:bg-ink hover:text-bg;
+  }
+
+  .enlace {
+    @apply underline decoration-accent decoration-2 underline-offset-4 hover:decoration-ink;
+  }
+
+  .etiqueta {
+    @apply rounded-[4px] border border-line bg-surface;
+  }
+
+  .vineta {
+    @apply relative pl-[1.4rem] before:absolute before:top-[0.72em] before:left-0 before:h-0.5 before:w-[0.7rem] before:bg-accent before:content-[''];
+  }
 }
 
-h1,
-h2,
-h3 {
-  margin: 0;
-  font-family: var(--display);
-  font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
+/* ---------- Animaciones del pedido ---------- */
+@keyframes encender {
+  from {
+    opacity: 0.3;
+  }
 }
 
-h2 {
-  font-size: clamp(2rem, 4.5vw, 2.9rem);
-  letter-spacing: -0.03em;
+@keyframes rellenar {
+  from {
+    background: var(--surface);
+    border-color: var(--ink-2);
+    box-shadow: none;
+  }
 }
 
-p {
-  margin: 0;
-}
-
-ul,
-ol {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-a {
-  color: inherit;
-}
-
-:focus-visible {
-  outline: 3px solid var(--foco);
-  outline-offset: 3px;
-  border-radius: 2px;
-}
-
-section[id],
-article[id] {
-  scroll-margin-top: 1.5rem;
-}
-
-/* ---------- Utilidades ---------- */
-.contenedor {
-  width: min(100% - 2rem, 68rem);
-  margin-inline: auto;
-}
-
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
-.seccion {
-  padding-block: clamp(3.5rem, 8vw, 6.5rem);
-}
-
-/* ---------- Botones y enlaces ---------- */
-.boton,
-.boton-sec {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.9rem;
-  padding: 0.55rem 1.4rem;
-  border: 2px solid var(--ink);
-  border-radius: 999px;
-  font-family: var(--display);
-  font-size: 1rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-}
-
-.boton {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--on-accent);
-}
-
-.boton:hover {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--bg);
-}
-
-.boton-sec {
-  background: transparent;
-  color: var(--ink);
-}
-
-.boton-sec:hover {
-  background: var(--ink);
-  color: var(--bg);
-}
-
-.enlace {
-  text-decoration: underline;
-  text-decoration-color: var(--accent);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
-}
-
-.enlace:hover {
-  text-decoration-color: var(--ink);
+@keyframes latido {
+  50% {
+    box-shadow: 0 0 0 9px color-mix(in srgb, var(--accent) 12%, transparent);
+  }
 }

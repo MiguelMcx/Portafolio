@@ -1,160 +1,60 @@
 ---
-import { pedido } from "../data/site";
+interface Props {
+  cabecera: string;
+  pie: string;
+  ariaLabel: string;
+  pasos: { estado: string; texto: string }[];
+}
+
+const { cabecera, pie, ariaLabel, pasos } = Astro.props;
 
 // El paso en el que "está" ahora mi pedido (0 = primero). En reparto = 2.
 const actual = 2;
+
+// Un único momento animado: los estados se van encendiendo al cargar la página.
+// --d es el retraso de cada paso. Solo se anima si el visitante no pidió reducir el movimiento.
+const animacionPaso = "motion-safe:animate-[encender_0.6s_ease-out_var(--d)_both]";
+const animacionHecho = "motion-safe:animate-[rellenar_0.6s_ease-out_var(--d)_both]";
+const animacionActual =
+  "motion-safe:animate-[rellenar_0.6s_ease-out_var(--d)_both,latido_0.9s_ease-out_calc(var(--d)_+_0.6s)_2_both]";
 ---
 
-<aside class="ticket" aria-label="Estado de mi búsqueda de prácticas, con los estados de los pedidos de mi TFG">
-  <p class="cabecera">Pedido del portafolio</p>
-  <ol class="estados">
+<aside class="rounded-md border border-line bg-surface px-6 pt-6 pb-5" aria-label={ariaLabel}>
+  <p class="border-b-2 border-dashed border-line pb-4 font-display text-[1.2rem] font-bold tracking-[-0.01em]">
+    {cabecera}
+  </p>
+  <ol class="border-b-2 border-dashed border-line py-5">
     {
-      pedido.map((paso, i) => (
+      pasos.map((paso, i) => (
         <li
-          class:list={[{ hecho: i < actual, actual: i === actual, futuro: i > actual }]}
-          style={`--i:${i}`}
+          class:list={[
+            "relative grid grid-cols-[1.25rem_1fr] gap-x-[0.9rem] pb-5 last:pb-0",
+            // Línea que une un estado con el siguiente
+            "not-last:before:absolute not-last:before:top-[1.15rem] not-last:before:-bottom-[0.1rem] not-last:before:left-[0.55rem] not-last:before:w-0.5 not-last:before:bg-line not-last:before:content-['']",
+            i < actual && animacionPaso,
+            i === actual && animacionPaso,
+            i > actual && "opacity-55",
+          ]}
+          style={`--d:${(0.4 + i * 0.55).toFixed(2)}s`}
           aria-current={i === actual ? "step" : undefined}
         >
-          <span class="punto" aria-hidden="true" />
-          <span class="estado">{paso.estado}</span>
-          <span class="texto">{paso.texto}</span>
+          <span
+            class:list={[
+              "row-span-2 mt-[0.2rem] size-[1.1rem] self-start rounded-full border-2",
+              i < actual && ["border-ink bg-ink", animacionHecho],
+              i === actual && [
+                "border-accent bg-accent shadow-[0_0_0_4px_color-mix(in_srgb,var(--accent)_30%,transparent)]",
+                animacionActual,
+              ],
+              i > actual && "border-ink-2 bg-surface",
+            ]}
+            aria-hidden="true"
+          />
+          <span class="font-display text-[1.15rem] leading-[1.3] font-bold">{paso.estado}</span>
+          <span class="text-[0.98rem] leading-[1.4] text-ink-2">{paso.texto}</span>
         </li>
       ))
     }
   </ol>
-  <p class="pie">Son los estados de los pedidos de Illo Un Campero, mi TFG.</p>
+  <p class="pt-4 text-[0.9rem] leading-[1.45] text-ink-2">{pie}</p>
 </aside>
-
-<style>
-  .ticket {
-    padding: 1.5rem 1.5rem 1.25rem;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 6px;
-  }
-
-  .cabecera {
-    padding-bottom: 1rem;
-    border-bottom: 2px dashed var(--line);
-    font-family: var(--display);
-    font-size: 1.2rem;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-  }
-
-  .estados {
-    padding-block: 1.25rem;
-    border-bottom: 2px dashed var(--line);
-  }
-
-  li {
-    position: relative;
-    display: grid;
-    grid-template-columns: 1.25rem 1fr;
-    column-gap: 0.9rem;
-    padding-bottom: 1.25rem;
-  }
-
-  li:last-child {
-    padding-bottom: 0;
-  }
-
-  /* Línea que une un estado con el siguiente */
-  li:not(:last-child)::before {
-    content: "";
-    position: absolute;
-    left: 0.55rem;
-    top: 1.15rem;
-    bottom: -0.1rem;
-    width: 2px;
-    background: var(--line);
-  }
-
-  .punto {
-    grid-row: 1 / span 2;
-    align-self: start;
-    width: 1.1rem;
-    height: 1.1rem;
-    margin-top: 0.2rem;
-    border: 2px solid var(--ink-2);
-    border-radius: 50%;
-    background: var(--surface);
-  }
-
-  .estado {
-    font-family: var(--display);
-    font-size: 1.15rem;
-    font-weight: 700;
-    line-height: 1.3;
-  }
-
-  .texto {
-    color: var(--ink-2);
-    font-size: 0.98rem;
-    line-height: 1.4;
-  }
-
-  .hecho .punto {
-    background: var(--ink);
-    border-color: var(--ink);
-  }
-
-  .actual .punto {
-    background: var(--accent);
-    border-color: var(--accent);
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 30%, transparent);
-  }
-
-  .futuro {
-    opacity: 0.55;
-  }
-
-  .pie {
-    padding-top: 1rem;
-    color: var(--ink-2);
-    font-size: 0.9rem;
-    line-height: 1.45;
-  }
-
-  /* Un único momento animado: los estados se van encendiendo al cargar la página */
-  @media (prefers-reduced-motion: no-preference) {
-    .hecho,
-    .actual {
-      animation: encender 0.6s ease-out both;
-      animation-delay: calc(0.4s + var(--i) * 0.55s);
-    }
-
-    .hecho .punto,
-    .actual .punto {
-      animation: rellenar 0.6s ease-out both;
-      animation-delay: calc(0.4s + var(--i) * 0.55s);
-    }
-
-    .actual .punto {
-      animation-name: rellenar, latido;
-      animation-duration: 0.6s, 0.9s;
-      animation-delay: calc(0.4s + var(--i) * 0.55s), calc(0.4s + var(--i) * 0.55s + 0.6s);
-      animation-iteration-count: 1, 2;
-    }
-  }
-
-  @keyframes encender {
-    from {
-      opacity: 0.3;
-    }
-  }
-
-  @keyframes rellenar {
-    from {
-      background: var(--surface);
-      border-color: var(--ink-2);
-      box-shadow: none;
-    }
-  }
-
-  @keyframes latido {
-    50% {
-      box-shadow: 0 0 0 9px color-mix(in srgb, var(--accent) 12%, transparent);
-    }
-  }
-</style>

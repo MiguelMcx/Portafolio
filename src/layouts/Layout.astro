@@ -2,30 +2,54 @@
 import "@fontsource-variable/bricolage-grotesque";
 import "@fontsource-variable/hanken-grotesk";
 import "../styles/global.css";
-import { perfil } from "../data/site";
+import { contacto, contenido, idiomas, type Idioma } from "../data/site";
 
 interface Props {
   title: string;
   description: string;
+  lang: Idioma;
 }
 
-const { title, description } = Astro.props;
+const { title, description, lang } = Astro.props;
+const c = contenido[lang];
+const { ui } = c;
+
+// Cada idioma tiene su ruta: español en la raíz e inglés en /en/
+const ruta = (idioma: Idioma) => (idioma === "es" ? "/" : "/en/");
+const url = (idioma: Idioma) => new URL(ruta(idioma), Astro.site).href;
+const otro: Idioma = lang === "es" ? "en" : "es";
+
+const personaLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: contacto.nombre,
+  jobTitle: c.perfil.titulo,
+  url: url(lang),
+  sameAs: [contacto.github, contacto.linkedin],
+  address: { "@type": "PostalAddress", addressLocality: "Málaga", addressCountry: "ES" },
+};
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={c.lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={url(lang)} />
+    {idiomas.map((i) => <link rel="alternate" hreflang={i} href={url(i)} />)}
+    <link rel="alternate" hreflang="x-default" href={url("es")} />
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="es_ES" />
+    <meta property="og:url" content={url(lang)} />
+    <meta property="og:locale" content={c.ogLocale} />
+    <meta property="og:locale:alternate" content={contenido[otro].ogLocale} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta name="twitter:card" content="summary" />
     <meta name="theme-color" content="#0b2a40" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json" set:html={JSON.stringify(personaLd)} />
     <!-- Aplica el tema guardado antes de pintar la página, para que no parpadee -->
     <script is:inline>
       try {
@@ -35,18 +59,52 @@ const { title, description } = Astro.props;
     </script>
   </head>
   <body>
-    <a class="saltar" href="#contenido">Saltar al contenido</a>
+    <a
+      class="absolute -top-16 left-4 z-10 rounded-md bg-ink px-4 py-[0.6rem] text-bg no-underline focus:top-4"
+      href="#contenido"
+    >
+      {ui.saltar}
+    </a>
 
-    <header class="cabecera contenedor">
-      <a class="marca" href="#inicio">{perfil.nombre}</a>
-      <nav aria-label="Principal">
-        <ul>
-          <li><a href="#proyectos">Proyectos</a></li>
-          <li><a href="#sobre-mi">Sobre mí</a></li>
-          <li><a href="#contacto">Contacto</a></li>
+    <header class="contenedor flex flex-wrap items-center gap-x-6 gap-y-2 py-5">
+      <a class="mr-auto font-display text-[1.15rem] font-bold tracking-[-0.02em] no-underline" href="#inicio">
+        {contacto.nombre}
+      </a>
+      <nav aria-label={ui.navPrincipal}>
+        <ul class="flex gap-5">
+          {
+            [
+              { href: "#proyectos", texto: ui.proyectos },
+              { href: "#sobre-mi", texto: ui.sobreMi },
+              { href: "#contacto", texto: ui.contacto },
+            ].map((e) => (
+              <li>
+                <a
+                  class="text-[0.98rem] text-ink-2 no-underline hover:text-ink hover:underline hover:decoration-accent hover:decoration-2 hover:underline-offset-[5px]"
+                  href={e.href}
+                >
+                  {e.texto}
+                </a>
+              </li>
+            ))
+          }
         </ul>
       </nav>
-      <button id="cambiar-tema" class="tema" type="button" aria-label="Cambiar entre tema claro y oscuro">
+      <a
+        class="rounded-full px-3 py-2 text-[0.9rem] font-semibold text-ink-2 no-underline hover:bg-line hover:text-ink"
+        href={ruta(otro)}
+        hreflang={ui.otroIdioma.nombre}
+        lang={ui.otroIdioma.nombre}
+        aria-label={ui.otroIdioma.etiqueta}
+      >
+        {ui.otroIdioma.codigo}
+      </a>
+      <button
+        id="cambiar-tema"
+        class="grid size-11 cursor-pointer place-items-center rounded-full border-0 bg-transparent p-0 text-ink hover:bg-line"
+        type="button"
+        aria-label={ui.cambiarTema}
+      >
         <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
           <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"></circle>
           <path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"></path>
@@ -58,9 +116,11 @@ const { title, description } = Astro.props;
       <slot />
     </main>
 
-    <footer class="pie contenedor">
-      <p>© 2026 {perfil.nombre}</p>
-      <p>Hecho con Astro y construido con ayuda de Claude.</p>
+    <footer
+      class="contenedor flex flex-wrap justify-between gap-x-8 gap-y-1 border-t border-line pt-10 pb-12 text-[0.95rem] text-ink-2"
+    >
+      <p>© 2026 {contacto.nombre}</p>
+      <p>{ui.pie}</p>
     </footer>
 
     <script>
@@ -83,85 +143,3 @@ const { title, description } = Astro.props;
     </script>
   </body>
 </html>
-
-<style>
-  .saltar {
-    position: absolute;
-    left: 1rem;
-    top: -4rem;
-    z-index: 10;
-    padding: 0.6rem 1rem;
-    background: var(--ink);
-    color: var(--bg);
-    border-radius: 6px;
-    text-decoration: none;
-  }
-
-  .saltar:focus {
-    top: 1rem;
-  }
-
-  .cabecera {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem 1.5rem;
-    padding-block: 1.25rem;
-  }
-
-  .marca {
-    margin-right: auto;
-    font-family: var(--display);
-    font-size: 1.15rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    text-decoration: none;
-  }
-
-  nav ul {
-    display: flex;
-    gap: 1.25rem;
-  }
-
-  nav a {
-    text-decoration: none;
-    color: var(--ink-2);
-    font-size: 0.98rem;
-  }
-
-  nav a:hover {
-    color: var(--ink);
-    text-decoration: underline;
-    text-decoration-color: var(--accent);
-    text-decoration-thickness: 2px;
-    text-underline-offset: 5px;
-  }
-
-  .tema {
-    display: grid;
-    place-items: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    padding: 0;
-    border: 0;
-    border-radius: 999px;
-    background: transparent;
-    color: var(--ink);
-    cursor: pointer;
-  }
-
-  .tema:hover {
-    background: var(--line);
-  }
-
-  .pie {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 0.25rem 2rem;
-    padding-block: 2.5rem 3rem;
-    border-top: 1px solid var(--line);
-    color: var(--ink-2);
-    font-size: 0.95rem;
-  }
-</style>

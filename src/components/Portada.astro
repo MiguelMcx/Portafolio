@@ -1,0 +1,123 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Pedido from "./Pedido.astro";
+import Proyecto from "./Proyecto.astro";
+import { contacto, contenido, type Idioma } from "../data/site";
+
+interface Props {
+  lang: Idioma;
+}
+
+const { lang } = Astro.props;
+const c = contenido[lang];
+const { perfil, ui } = c;
+
+const titulo = `${contacto.nombre} | ${perfil.titulo}`;
+const [nombre, ...apellidos] = contacto.nombre.split(" ");
+---
+
+<Layout title={titulo} description={perfil.descripcionSeo} lang={lang}>
+  <section
+    id="inicio"
+    class="contenedor grid items-center gap-12 pt-[clamp(2.5rem,7vw,5rem)] pb-[clamp(1rem,3vw,2rem)] ancho:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] ancho:gap-[4.5rem]"
+  >
+    <div>
+      <h1 class="text-[clamp(3.4rem,15vw,7.5rem)] leading-[0.92] tracking-[-0.045em]">
+        <span class="block">{nombre}</span>
+        <span class="block">{apellidos.join(" ")}</span>
+      </h1>
+      <p
+        class="mt-7 font-display text-[clamp(1.3rem,3vw,1.7rem)] leading-tight font-semibold tracking-[-0.015em]"
+      >
+        {perfil.titulo}
+      </p>
+      <p class="mt-4 max-w-[30rem] text-[1.2rem] leading-[1.55]">{perfil.intro}</p>
+      <p class="mt-3 max-w-[30rem] text-ink-2">{perfil.busco}</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a class="boton" href="#proyectos">{ui.verProyectos}</a>
+        <a class="boton-sec" href="#contacto">{ui.contacto}</a>
+      </div>
+    </div>
+    <Pedido {...c.pedido} />
+  </section>
+
+  <section id="proyectos" class="seccion contenedor scroll-mt-6">
+    <h2>{ui.proyectos}</h2>
+    <div class="mt-10">
+      {c.proyectos.map((p, i) => <Proyecto proyecto={p} ui={ui} destacado={i === 0} />)}
+    </div>
+
+    <div class="mt-4 border-t-2 border-ink pt-10">
+      <h3 class="text-2xl">{ui.otrosTrabajos}</h3>
+      <ul class="mt-6 grid max-w-[40rem] gap-4">
+        {
+          c.otros.map((o) => (
+            <li class="grid gap-[0.15rem] border-l-2 border-line pl-[1.4rem]">
+              <strong>{o.nombre}</strong>
+              <span class="text-ink-2">{o.texto}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section id="sobre-mi" class="seccion contenedor scroll-mt-6">
+    <h2>{ui.sobreMi}</h2>
+    <div class="mt-10 grid gap-10 ancho:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] ancho:gap-16">
+      <div class="grid max-w-[34rem] content-start gap-[1.1rem] text-[1.15rem] leading-[1.65]">
+        {c.sobreMi.texto.map((parrafo) => <p>{parrafo}</p>)}
+      </div>
+      <div class="grid content-start gap-7">
+        {
+          c.sobreMi.grupos.map((g) => (
+            <div>
+              <h3 class="text-[1.1rem] tracking-[-0.01em]">{g.titulo}</h3>
+              <ul class="mt-[0.7rem] flex flex-wrap gap-[0.45rem]">
+                {g.items.map((item) => (
+                  <li class="etiqueta px-[0.7rem] py-[0.15rem] text-[0.95rem]">{item}</li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto" class="seccion contenedor scroll-mt-6">
+    <h2>{ui.contacto}</h2>
+    <p class="mt-5 max-w-[30rem] text-[1.2rem]">{perfil.busco}</p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      {
+        contacto.email && (
+          <a class="boton" href={`mailto:${contacto.email}`}>
+            {ui.escribirme}
+          </a>
+        )
+      }
+      <a
+        class={contacto.email ? "boton-sec" : "boton"}
+        href={contacto.github}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        GitHub<span class="sr-only">{ui.nuevaPestana}</span>
+      </a>
+      {
+        contacto.linkedin && (
+          <a class="boton-sec" href={contacto.linkedin} target="_blank" rel="noopener noreferrer">
+            LinkedIn<span class="sr-only">{ui.nuevaPestana}</span>
+          </a>
+        )
+      }
+      {
+        c.rutaCv && (
+          <a class="boton-sec" href={c.rutaCv} download>
+            {ui.descargarCv}
+          </a>
+        )
+      }
+    </div>
+  </section>
+</Layout>
