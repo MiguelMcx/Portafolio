@@ -53,7 +53,15 @@ const [nombre, ...apellidos] = contacto.nombre.split(" ");
         {
           c.otros.map((o) => (
             <li class="grid gap-[0.15rem] border-l-2 border-line pl-[1.4rem]">
-              <strong>{o.nombre}</strong>
+              <div class="flex flex-wrap items-baseline gap-x-3">
+                <strong>{o.nombre}</strong>
+                {o.enlace && (
+                  <a class="enlace" href={o.enlace.url} target="_blank" rel="noopener noreferrer">
+                    {o.enlace.texto}
+                    <span class="sr-only">{ui.nuevaPestana}</span>
+                  </a>
+                )}
+              </div>
               <span class="text-ink-2">{o.texto}</span>
             </li>
           ))

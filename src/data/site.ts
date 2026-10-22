@@ -41,7 +41,7 @@ export type Contenido = {
   };
   pedido: { cabecera: string; pie: string; ariaLabel: string; pasos: { estado: string; texto: string }[] };
   proyectos: Proyecto[];
-  otros: { nombre: string; texto: string }[];
+  otros: { nombre: string; texto: string; enlace?: Enlace }[];
   sobreMi: { texto: string[]; grupos: { titulo: string; items: string[] }[] };
   ui: {
     saltar: string;
@@ -154,6 +154,12 @@ const es: Contenido = {
     },
   ],
   otros: [
+    {
+      nombre: "Blurred Faces",
+      texto:
+        "Aplicación de visión por computador que detecta y difumina rostros en tiempo real desde la webcam con Python, OpenCV y YuNet (ONNX). La desarrollé para aprender OpenCV y reconocimiento de imágenes, ejecutando el detector localmente en CPU y apoyándome en documentación, vídeos y foros, sin depender de servicios externos de IA.",
+      enlace: { texto: "Ver en GitHub", url: "https://github.com/MiguelMcx/Blurred-Faces" },
+    },
     {
       nombre: "Pomodoro Timer",
       texto: "Temporizador Pomodoro para Android con Kotlin y Jetpack Compose.",
@@ -302,6 +308,12 @@ const en: Contenido = {
     },
   ],
   otros: [
+    {
+      nombre: "Blurred Faces",
+      texto:
+        "A computer vision app that detects and blurs faces in real time from a webcam using Python, OpenCV and YuNet (ONNX). I built it to learn OpenCV and image recognition, running the detector locally on CPU and learning from documentation, videos and forums rather than relying on external AI services.",
+      enlace: { texto: "View on GitHub", url: "https://github.com/MiguelMcx/Blurred-Faces" },
+    },
     {
       nombre: "Pomodoro Timer",
       texto: "Pomodoro timer for Android, built with Kotlin and Jetpack Compose.",
