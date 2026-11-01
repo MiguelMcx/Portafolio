@@ -9,8 +9,8 @@ export const idiomas: Idioma[] = ["es", "en"];
 export const contacto = {
   nombre: "Miguel Macías",
   email: "miguelmaciasdelpino@gmail.com",
-  linkedin: "https://www.linkedin.com/in/miguelmaciasdelpino/",
-  github: "https://github.com/MiguelMcx",
+  linkedin: "",
+  github: "",
 };
 
 export type Enlace = { texto: string; url: string };
@@ -67,7 +67,7 @@ export type Contenido = {
 const es: Contenido = {
   lang: "es",
   ogLocale: "es_ES",
-  rutaCv: "/CV-Miguel-Macias-ES.pdf",
+  rutaCv: "",
   perfil: {
     titulo: "Desarrollador full-stack y Android en Málaga",
     intro: "Angular, Spring Boot y Kotlin, con pagos, tests y despliegue. Ahora llevándolo a IA y datos.",
@@ -221,7 +221,7 @@ const es: Contenido = {
 const en: Contenido = {
   lang: "en",
   ogLocale: "en_GB",
-  rutaCv: "/CV-Miguel-Macias-EN.pdf",
+  rutaCv: "",
   perfil: {
     titulo: "Full-stack and Android developer in Málaga",
     intro: "Angular, Spring Boot and Kotlin, with payments, tests and deployment. Now moving into AI and data.",
@@ -311,7 +311,7 @@ const en: Contenido = {
     {
       nombre: "Blurred Faces",
       texto:
-        "A computer vision app that detects and blurs faces in real time from a webcam using Python, OpenCV and YuNet (ONNX). I built it to learn OpenCV and image recognition, running the detector locally on CPU and learning from documentation, videos and forums rather than relying on external AI services.",
+        "A computer vision app that detects and blurs faces in real time from a webcam using Python, OpenCV and YuNet (ONNX). I built it to learn OpenCV and image recognition, running the detector locally on CPU and relying on documentation, videos and forums, without depending on external AI services.",
       enlace: { texto: "View on GitHub", url: "https://github.com/MiguelMcx/Blurred-Faces" },
     },
     {
@@ -321,7 +321,7 @@ const en: Contenido = {
     {
       nombre: "Lead generation with n8n",
       texto:
-        "An automated workflow that gets potential clients from Google Maps, normalises and classifies them, messages them through Meta with different messages and classifies them again based on their reply.",
+        "An automated workflow that gets potential clients from Google Maps, normalises and classifies them, messages them through Meta with different messages and classifies them again based on their responses.",
     },
   ],
   sobreMi: {
