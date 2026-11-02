@@ -1,0 +1,14 @@
+# Miguel Macías
+
+> Portafolio de Miguel Macías, desarrollador full-stack y Android en Málaga (España). Angular, Spring Boot y Kotlin. Estudia IA y Big Data y busca prácticas o su primer empleo en Málaga o en remoto.
+
+## Páginas
+
+- [Portafolio en español](https://miguelmacias.dev/): proyectos, sobre mí y contacto.
+- [Portfolio in English](https://miguelmacias.dev/en/): projects, about me and contact.
+
+## Proyectos
+
+- Illo Un Campero: plataforma de pedidos online para restaurantes locales (Angular, Spring Boot, Kotlin, Supabase, Stripe). Trabajo de fin de grado.
+- Mainake XXI: web para una distribuidora de bebidas de Málaga (Next.js, SEO técnico y local): https://mainakexxi.es/
+- Point Counter: marcador de pádel y tenis para Wear OS y Android (Kotlin, Jetpack Compose).
