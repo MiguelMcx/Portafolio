@@ -73,7 +73,7 @@ const es: Contenido = {
     intro: "Angular, Spring Boot y Kotlin, con pagos, tests y despliegue. Ahora llevándolo a IA y datos.",
     busco: "Busco prácticas o mi primer empleo en Málaga o en remoto.",
     descripcionSeo:
-      "Portafolio de Miguel Macías, desarrollador full-stack y Android en Málaga. Angular, Spring Boot y Kotlin. Estudia IA y Big Data y busca prácticas o su primer empleo en Málaga o en remoto.",
+      "Portafolio de Miguel Macías, desarrollador full-stack y Android en Málaga. Angular, Spring Boot y Kotlin. Busca prácticas o su primer empleo.",
   },
   pedido: {
     cabecera: "Pedido del portafolio",
@@ -110,7 +110,7 @@ const es: Contenido = {
       ],
       aviso: "La primera carga de la demo puede tardar hasta un minuto.",
       imagen: {
-        src: "/img/illo-un-campero.png",
+        src: "illo-un-campero.png",
         alt: "Página de inicio de Illo Un Campero, con un campero y el botón Pedir ahora",
       },
     },
@@ -130,7 +130,7 @@ const es: Contenido = {
       tecnologias: ["Next.js 15", "React 19", "TypeScript", "Tailwind CSS", "SEO técnico y local", "JSON-LD"],
       enlaces: [{ texto: "Visitar la web", url: "https://mainakexxi.es/" }],
       imagen: {
-        src: "/img/mainake-xxi.png",
+        src: "mainake-xxi.png",
         alt: "Portada de la web de Mainake XXI, con una barra de bar de fondo",
       },
     },
@@ -148,7 +148,7 @@ const es: Contenido = {
       tecnologias: ["Kotlin", "Jetpack Compose", "Wear OS"],
       enlaces: [{ texto: "Ver el código", url: "https://github.com/MiguelMcx/PointCounter" }],
       imagen: {
-        src: "/img/point-counter.png",
+        src: "point-counter.png",
         alt: "Marcador de Point Counter en un reloj, con 30 a 15 en el juego",
       },
     },
@@ -227,7 +227,7 @@ const en: Contenido = {
     intro: "Angular, Spring Boot and Kotlin, with payments, tests and deployment. Now moving into AI and data.",
     busco: "I'm looking for an internship or my first job in Málaga or remote.",
     descripcionSeo:
-      "Portfolio of Miguel Macías, full-stack and Android developer in Málaga, Spain. Angular, Spring Boot and Kotlin. Studying AI and Big Data and looking for an internship or a first job in Málaga or remote.",
+      "Portfolio of Miguel Macías, full-stack and Android developer in Málaga, Spain. Angular, Spring Boot and Kotlin. Looking for an internship or a first job.",
   },
   pedido: {
     cabecera: "Portfolio order",
@@ -264,7 +264,7 @@ const en: Contenido = {
       ],
       aviso: "The first load of the demo can take up to a minute.",
       imagen: {
-        src: "/img/illo-un-campero.png",
+        src: "illo-un-campero.png",
         alt: "Home page of Illo Un Campero, with a campero sandwich and the Order now button",
       },
     },
@@ -284,7 +284,7 @@ const en: Contenido = {
       tecnologias: ["Next.js 15", "React 19", "TypeScript", "Tailwind CSS", "Technical and local SEO", "JSON-LD"],
       enlaces: [{ texto: "Visit the website", url: "https://mainakexxi.es/" }],
       imagen: {
-        src: "/img/mainake-xxi.png",
+        src: "mainake-xxi.png",
         alt: "Home page of the Mainake XXI website, with a bar counter in the background",
       },
     },
@@ -302,7 +302,7 @@ const en: Contenido = {
       tecnologias: ["Kotlin", "Jetpack Compose", "Wear OS"],
       enlaces: [{ texto: "View the code", url: "https://github.com/MiguelMcx/PointCounter" }],
       imagen: {
-        src: "/img/point-counter.png",
+        src: "point-counter.png",
         alt: "Point Counter scoreboard on a watch, showing 30 to 15 in the game",
       },
     },

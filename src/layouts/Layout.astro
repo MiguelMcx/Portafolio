@@ -19,14 +19,35 @@ const ruta = (idioma: Idioma) => (idioma === "es" ? "/" : "/en/");
 const url = (idioma: Idioma) => new URL(ruta(idioma), Astro.site).href;
 const otro: Idioma = lang === "es" ? "en" : "es";
 
-const personaLd = {
+const imagenOg = new URL("/img/og.png", Astro.site).href;
+const idPersona = `${new URL("/", Astro.site).href}#persona`;
+const sameAs = [contacto.github, contacto.linkedin].filter(Boolean);
+const tecnologias = c.sobreMi.grupos[0]?.items ?? [];
+
+const ld = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: contacto.nombre,
-  jobTitle: c.perfil.titulo,
-  url: url(lang),
-  sameAs: [contacto.github, contacto.linkedin],
-  address: { "@type": "PostalAddress", addressLocality: "Málaga", addressCountry: "ES" },
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": idPersona,
+      name: contacto.nombre,
+      jobTitle: c.perfil.titulo,
+      description,
+      url: url(lang),
+      image: imagenOg,
+      ...(contacto.email && { email: contacto.email }),
+      ...(tecnologias.length > 0 && { knowsAbout: tecnologias }),
+      ...(sameAs.length > 0 && { sameAs }),
+      address: { "@type": "PostalAddress", addressLocality: "Málaga", addressCountry: "ES" },
+    },
+    {
+      "@type": "WebSite",
+      name: contacto.nombre,
+      url: url(lang),
+      inLanguage: c.lang,
+      about: { "@id": idPersona },
+    },
+  ],
 };
 ---
 
@@ -46,10 +67,19 @@ const personaLd = {
     <meta property="og:locale:alternate" content={contenido[otro].ogLocale} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:site_name" content={contacto.nombre} />
+    <meta property="og:image" content={imagenOg} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${contacto.nombre}: ${c.perfil.titulo}`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imagenOg} />
     <meta name="theme-color" content="#0b2a40" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <script type="application/ld+json" set:html={JSON.stringify(personaLd)} />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
     <!-- Aplica el tema guardado antes de pintar la página, para que no parpadee -->
     <script is:inline>
       try {

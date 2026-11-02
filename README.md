@@ -21,7 +21,8 @@ npm run preview  # prueba esa versión final
 | Cómo se ve un proyecto | `src/components/Proyecto.astro` |
 | El pedido de la cabecera | `src/components/Pedido.astro` |
 | Cabecera, pie, SEO y modo oscuro | `src/layouts/Layout.astro` |
-| Los CV | `public/CV-Miguel-Macias-ES.pdf` y `public/CV-Miguel-Macias-EN.pdf` |
+| Las capturas de los proyectos | `src/assets/img/` (en `site.ts` solo va el nombre del archivo) |
+| La imagen para compartir el enlace (Open Graph) | `public/img/og.png` (1200×630) |
 
 Los estilos van como clases de Tailwind dentro de cada componente. Los colores son
 utilidades (`bg-bg`, `text-ink`, `text-ink-2`, `border-line`, `bg-surface`, `bg-accent`)
@@ -30,5 +31,4 @@ que leen las variables de `global.css`, así el modo oscuro solo cambia las vari
 ## Pendiente
 
 - Cita del cliente de Mainake XXI (autorizada, falta el texto) y un resultado medible.
-- Más capturas o GIF de los proyectos en `public/img/`.
-- Imagen para las vistas previas al compartir el enlace (Open Graph).
+- Más capturas o GIF de los proyectos en `src/assets/img/`.
