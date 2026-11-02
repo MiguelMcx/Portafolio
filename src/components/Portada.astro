@@ -104,14 +104,18 @@ const [nombre, ...apellidos] = contacto.nombre.split(" ");
           </a>
         )
       }
-      <a
-        class={contacto.email ? "boton-sec" : "boton"}
-        href={contacto.github}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        GitHub<span class="sr-only">{ui.nuevaPestana}</span>
-      </a>
+      {
+        contacto.github && (
+          <a
+            class={contacto.email ? "boton-sec" : "boton"}
+            href={contacto.github}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub<span class="sr-only">{ui.nuevaPestana}</span>
+          </a>
+        )
+      }
       {
         contacto.linkedin && (
           <a class="boton-sec" href={contacto.linkedin} target="_blank" rel="noopener noreferrer">
