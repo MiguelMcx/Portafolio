@@ -26,7 +26,8 @@ export type Proyecto = {
   tecnologias: string[];
   enlaces: Enlace[];
   aviso?: string;
-  imagen?: { src: string; alt: string };
+  // "reloj" monta la captura en un reloj redondo
+  imagen?: { src: string; alt: string; reloj?: boolean };
 };
 
 export type Contenido = {
@@ -39,7 +40,6 @@ export type Contenido = {
     busco: string;
     descripcionSeo: string;
   };
-  pedido: { cabecera: string; pie: string; ariaLabel: string; pasos: { estado: string; texto: string }[] };
   proyectos: Proyecto[];
   otros: { nombre: string; texto: string; enlace?: Enlace }[];
   sobreMi: { texto: string[]; grupos: { titulo: string; items: string[] }[] };
@@ -67,24 +67,13 @@ export type Contenido = {
 const es: Contenido = {
   lang: "es",
   ogLocale: "es_ES",
-  rutaCv: "",
+  rutaCv: "/CV-Miguel-Macias-ES.pdf",
   perfil: {
     titulo: "Desarrollador full-stack y Android en Málaga",
     intro: "Angular, Spring Boot y Kotlin, con pagos, tests y despliegue. Ahora llevándolo a IA y datos.",
     busco: "Busco prácticas o mi primer empleo en Málaga o en remoto.",
     descripcionSeo:
       "Portafolio de Miguel Macías, desarrollador full-stack y Android en Málaga. Angular, Spring Boot y Kotlin. Busca prácticas o su primer empleo.",
-  },
-  pedido: {
-    cabecera: "Pedido del portafolio",
-    pie: "Son los estados de los pedidos de Illo Un Campero, mi TFG.",
-    ariaLabel: "Estado de mi búsqueda de prácticas, con los estados de los pedidos de mi TFG",
-    pasos: [
-      { estado: "Pendiente", texto: "Estudio IA y Big Data" },
-      { estado: "Cocinando", texto: "Construyo proyectos" },
-      { estado: "En reparto", texto: "Busco prácticas o empleo" },
-      { estado: "Entregado", texto: "Málaga o en remoto" },
-    ],
   },
   proyectos: [
     {
@@ -108,7 +97,7 @@ const es: Contenido = {
         { texto: "API", url: "https://github.com/MiguelMcx/Illo-UnCamperoBackend" },
         { texto: "App Android", url: "https://github.com/MiguelMcx/Illo-UnCamperoMovil" },
       ],
-      aviso: "La primera carga de la demo puede tardar hasta un minuto.",
+      aviso: "La primera carga de la demo puede tardar hasta un minuto",
       imagen: {
         src: "illo-un-campero.png",
         alt: "Página de inicio de Illo Un Campero, con un campero y el botón Pedir ahora",
@@ -120,7 +109,7 @@ const es: Contenido = {
       tipo: "Web para un cliente real",
       descripcion:
         "Web de una distribuidora de bebidas de Málaga, de principio a fin: diseño, desarrollo, contenido, SEO y puesta en producción.",
-      miParte: "Todo el proyecto, del diseño al despliegue.",
+      miParte: "Todo el proyecto, del diseño al despliegue",
       decisiones: [
         "Web estática con Next.js (exportación estática), sin servidor que mantener.",
         "SEO técnico y local, con datos estructurados Schema.org (JSON-LD).",
@@ -149,6 +138,7 @@ const es: Contenido = {
       enlaces: [{ texto: "Ver el código", url: "https://github.com/MiguelMcx/PointCounter" }],
       imagen: {
         src: "point-counter.png",
+        reloj: true,
         alt: "Marcador de Point Counter en un reloj, con 30 a 15 en el juego",
       },
     },
@@ -214,31 +204,20 @@ const es: Contenido = {
     resultado: "Resultado",
     tecnologias: "Tecnologías",
     otroIdioma: { codigo: "EN", nombre: "en", etiqueta: "English version" },
-    pie: "Hecho con Astro y construido con ayuda de Claude.",
+    pie: "Hecho con Astro ",
   },
 };
 
 const en: Contenido = {
   lang: "en",
   ogLocale: "en_GB",
-  rutaCv: "",
+  rutaCv: "/CV-Miguel-Macias-EN.pdf",
   perfil: {
     titulo: "Full-stack and Android developer in Málaga",
     intro: "Angular, Spring Boot and Kotlin, with payments, tests and deployment. Now moving into AI and data.",
     busco: "I'm looking for an internship or my first job in Málaga or remote.",
     descripcionSeo:
       "Portfolio of Miguel Macías, full-stack and Android developer in Málaga, Spain. Angular, Spring Boot and Kotlin. Looking for an internship or a first job.",
-  },
-  pedido: {
-    cabecera: "Portfolio order",
-    pie: "These are the order states from Illo Un Campero, my final project.",
-    ariaLabel: "Status of my job search, using the order states from my final project",
-    pasos: [
-      { estado: "Pending", texto: "Studying AI and Big Data" },
-      { estado: "Cooking", texto: "Building projects" },
-      { estado: "Out for delivery", texto: "Looking for an internship or a job" },
-      { estado: "Delivered", texto: "Málaga or remote" },
-    ],
   },
   proyectos: [
     {
@@ -262,7 +241,7 @@ const en: Contenido = {
         { texto: "API", url: "https://github.com/MiguelMcx/Illo-UnCamperoBackend" },
         { texto: "Android app", url: "https://github.com/MiguelMcx/Illo-UnCamperoMovil" },
       ],
-      aviso: "The first load of the demo can take up to a minute.",
+      aviso: "The first load of the demo can take up to a minute",
       imagen: {
         src: "illo-un-campero.png",
         alt: "Home page of Illo Un Campero, with a campero sandwich and the Order now button",
@@ -274,7 +253,7 @@ const en: Contenido = {
       tipo: "Website for a real client",
       descripcion:
         "Website for a drinks distributor in Málaga, built end to end: design, development, content, SEO and going live.",
-      miParte: "The whole project, from design to deployment.",
+      miParte: "The whole project, from design to deployment",
       decisiones: [
         "A static site with Next.js (static export), with no server to maintain.",
         "Technical and local SEO, with Schema.org structured data (JSON-LD).",
@@ -303,6 +282,7 @@ const en: Contenido = {
       enlaces: [{ texto: "View the code", url: "https://github.com/MiguelMcx/PointCounter" }],
       imagen: {
         src: "point-counter.png",
+        reloj: true,
         alt: "Point Counter scoreboard on a watch, showing 30 to 15 in the game",
       },
     },
@@ -368,7 +348,7 @@ const en: Contenido = {
     resultado: "Result",
     tecnologias: "Technologies",
     otroIdioma: { codigo: "ES", nombre: "es", etiqueta: "Versión en español" },
-    pie: "Built with Astro and with help from Claude.",
+    pie: "Built with Astro ",
   },
 };
 

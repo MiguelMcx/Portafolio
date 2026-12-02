@@ -63,18 +63,22 @@
   }
 
   body {
-    @apply bg-bg font-texto text-[1.0625rem] leading-[1.65] text-ink;
+    @apply bg-bg font-texto text-base leading-relaxed text-ink;
     text-rendering: optimizeLegibility;
   }
 
   h1,
   h2,
   h3 {
-    @apply font-display font-bold leading-[1.05] tracking-[-0.02em] text-balance;
+    @apply font-display font-semibold leading-[1.05] text-balance;
   }
 
   h2 {
-    @apply text-[clamp(2rem,4.5vw,2.9rem)] tracking-[-0.03em];
+    @apply text-[clamp(2rem,4.5vw,3rem)] tracking-[-0.02em];
+  }
+
+  strong {
+    @apply font-medium;
   }
 
   :focus-visible {
@@ -92,12 +96,12 @@
   }
 
   .seccion {
-    padding-block: clamp(3.5rem, 8vw, 6.5rem);
+    padding-block: clamp(3.5rem, 8vw, 6rem);
   }
 
   .boton,
   .boton-sec {
-    @apply inline-flex min-h-[2.9rem] items-center rounded-full border-2 border-ink px-[1.4rem] py-[0.55rem] font-display text-base font-semibold no-underline transition-colors duration-150;
+    @apply inline-flex min-h-11 items-center rounded-[10px] border-2 border-ink px-5 py-2 font-display text-base font-medium no-underline transition-colors duration-150;
   }
 
   .boton {
@@ -112,32 +116,16 @@
     @apply underline decoration-accent decoration-2 underline-offset-4 hover:decoration-ink;
   }
 
+  /* Columna de título y columna de contenido, iguales en todos los proyectos */
+  .fila {
+    @apply grid gap-6 ancho:grid-cols-[minmax(0,22rem)_minmax(0,40rem)] ancho:justify-between ancho:gap-12;
+  }
+
   .etiqueta {
-    @apply rounded-[4px] border border-line bg-surface;
+    @apply rounded-md bg-surface px-3 py-1 text-sm;
   }
 
   .vineta {
-    @apply relative pl-[1.4rem] before:absolute before:top-[0.72em] before:left-0 before:h-0.5 before:w-[0.7rem] before:bg-accent before:content-[''];
-  }
-}
-
-/* ---------- Animaciones del pedido ---------- */
-@keyframes encender {
-  from {
-    opacity: 0.3;
-  }
-}
-
-@keyframes rellenar {
-  from {
-    background: var(--surface);
-    border-color: var(--ink-2);
-    box-shadow: none;
-  }
-}
-
-@keyframes latido {
-  50% {
-    box-shadow: 0 0 0 9px color-mix(in srgb, var(--accent) 12%, transparent);
+    @apply relative pl-6 before:absolute before:top-3 before:left-0 before:h-0.5 before:w-3 before:bg-accent before:content-[''];
   }
 }

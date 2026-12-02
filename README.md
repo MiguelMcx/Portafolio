@@ -19,7 +19,6 @@ npm run preview  # prueba esa versión final
 | Colores, tipografías y piezas repetidas (botones, etiquetas) | `src/styles/global.css` |
 | Estructura de la página | `src/components/Portada.astro` |
 | Cómo se ve un proyecto | `src/components/Proyecto.astro` |
-| El pedido de la cabecera | `src/components/Pedido.astro` |
 | Cabecera, pie, SEO y modo oscuro | `src/layouts/Layout.astro` |
 | Las capturas de los proyectos | `src/assets/img/` (en `site.ts` solo va el nombre del archivo) |
 | La imagen para compartir el enlace (Open Graph) | `public/img/og.png` (1200×630) |

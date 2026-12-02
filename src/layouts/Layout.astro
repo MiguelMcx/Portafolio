@@ -90,14 +90,14 @@ const ld = {
   </head>
   <body>
     <a
-      class="absolute -top-16 left-4 z-10 rounded-md bg-ink px-4 py-[0.6rem] text-bg no-underline focus:top-4"
+      class="absolute -top-16 left-4 z-10 rounded-[10px] bg-ink px-4 py-2 text-bg no-underline focus:top-4"
       href="#contenido"
     >
       {ui.saltar}
     </a>
 
     <header class="contenedor flex flex-wrap items-center gap-x-6 gap-y-2 py-5">
-      <a class="mr-auto font-display text-[1.15rem] font-bold tracking-[-0.02em] no-underline" href="#inicio">
+      <a class="mr-auto font-display text-lg font-semibold no-underline" href="#inicio">
         {contacto.nombre}
       </a>
       <nav aria-label={ui.navPrincipal}>
@@ -110,7 +110,7 @@ const ld = {
             ].map((e) => (
               <li>
                 <a
-                  class="text-[0.98rem] text-ink-2 no-underline hover:text-ink hover:underline hover:decoration-accent hover:decoration-2 hover:underline-offset-[5px]"
+                  class="text-base text-ink-2 no-underline hover:text-ink hover:underline hover:decoration-accent hover:decoration-2 hover:underline-offset-4"
                   href={e.href}
                 >
                   {e.texto}
@@ -121,7 +121,7 @@ const ld = {
         </ul>
       </nav>
       <a
-        class="rounded-full px-3 py-2 text-[0.9rem] font-semibold text-ink-2 no-underline hover:bg-line hover:text-ink"
+        class="rounded-[10px] px-3 py-2 text-sm font-medium text-ink-2 no-underline hover:bg-line hover:text-ink"
         href={ruta(otro)}
         hreflang={ui.otroIdioma.nombre}
         lang={ui.otroIdioma.nombre}
@@ -131,7 +131,7 @@ const ld = {
       </a>
       <button
         id="cambiar-tema"
-        class="grid size-11 cursor-pointer place-items-center rounded-full border-0 bg-transparent p-0 text-ink hover:bg-line"
+        class="grid size-11 cursor-pointer place-items-center rounded-[10px] border-0 bg-transparent p-0 text-ink hover:bg-line"
         type="button"
         aria-label={ui.cambiarTema}
       >
@@ -147,7 +147,7 @@ const ld = {
     </main>
 
     <footer
-      class="contenedor flex flex-wrap justify-between gap-x-8 gap-y-1 border-t border-line pt-10 pb-12 text-[0.95rem] text-ink-2"
+      class="contenedor flex flex-wrap justify-between gap-x-8 gap-y-1 border-t border-line pt-10 pb-12 text-sm text-ink-2"
     >
       <p>© 2026 {contacto.nombre}</p>
       <p>{ui.pie}</p>
