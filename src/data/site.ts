@@ -9,8 +9,8 @@ export const idiomas: Idioma[] = ["es", "en"];
 export const contacto = {
   nombre: "Miguel Macías",
   email: "miguelmaciasdelpino@gmail.com",
-  linkedin: "",
-  github: "",
+  linkedin: "https://www.linkedin.com/in/miguelmaciasdelpino/",
+  github: "https://github.com/MiguelMcx",
 };
 
 export type Enlace = { texto: string; url: string };
