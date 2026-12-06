@@ -9,5 +9,6 @@
   "routes": [
     { "pattern": "miguelmacias.dev", "custom_domain": true },
     { "pattern": "www.miguelmacias.dev", "custom_domain": true }
-  ]
+  ],
+  "previews": {}
 }
