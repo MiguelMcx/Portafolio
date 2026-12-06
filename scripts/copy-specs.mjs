@@ -7,7 +7,7 @@ const out = 'public/specs';
 rmSync(out, { recursive: true, force: true });
 if (!existsSync(src)) process.exit(0);
 mkdirSync(out, { recursive: true });
-cpSync(src, out, { recursive: true });
+cpSync(src, out, { recursive: true, filter: (f) => !f.endsWith('.gitkeep') });
 
 const caps = readdirSync(src, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
 const items = caps.map((c) => `<li><a href="${c}/spec.md">${c}</a></li>`).join('\n      ');
