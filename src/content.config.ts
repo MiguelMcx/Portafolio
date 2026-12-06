@@ -77,4 +77,13 @@ const equipos = defineCollection({
   }),
 });
 
-export const collections = { proyectos, experiencia, lab, notas, equipos };
+const specs = defineCollection({
+  loader: glob({
+    pattern: '*/spec.md',
+    base: './openspec/specs',
+    generateId: ({ entry }) => entry.split('/')[0],
+  }),
+  schema: z.object({}).passthrough(),
+});
+
+export const collections = { proyectos, experiencia, lab, notas, equipos, specs };
