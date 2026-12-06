@@ -1,0 +1,26 @@
+/* Estilos compartidos por las secciones */
+.section { padding: 0 0 5rem; scroll-margin-top: 4rem; }
+.section > h2.title {
+  font: 500 .8rem var(--font-mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--text-strong);
+  margin-bottom: 1.8rem;
+}
+@media (min-width: 1024px) { .section > h2.title { position: static; } }
+.intro { margin-bottom: 1.8rem; max-width: 38rem; }
+.card {
+  position: relative;
+  padding: 1.3rem 1.4rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card { transition: background .2s, border-color .2s; }
+  .card:hover { background: var(--surface); border-color: var(--border); }
+  .card:hover .card-title { color: var(--accent); }
+}
+.card-title { color: var(--text-strong); font-weight: 600; font-size: 1.05rem; transition: color .2s; }
+.tags { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .9rem; }
+.link-out { color: var(--accent); font-weight: 600; }
+.link-out:hover { text-decoration: underline; text-underline-offset: 3px; }

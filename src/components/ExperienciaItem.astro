@@ -1,0 +1,22 @@
+---
+import { ui, pick, formatMonth, type Lang } from '../i18n/utils';
+const { lang, item } = Astro.props as { lang: Lang; item: any };
+const d = item.data;
+const t = ui[lang];
+const end = d.fin ? formatMonth(d.fin, lang) : t.experience.present;
+---
+<li class="card item">
+  <p class="dates mono">{formatMonth(d.inicio, lang)} — {end}</p>
+  <div>
+    <h3 class="card-title">{pick(d, lang, 'rol')} · {d.empresa}</h3>
+    <p>{pick(d, lang, 'descripcion')}</p>
+    <ul class="tags">{d.tags.map((x: string) => <li class="tag">{x}</li>)}</ul>
+  </div>
+</li>
+<style>
+  .item { display: grid; gap: .6rem; }
+  @media (min-width: 640px) { .item { grid-template-columns: 9.5rem 1fr; gap: 1.4rem; } }
+  .dates { font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding-top: .3rem; }
+  .item p { margin-top: .4rem; }
+  .tags { margin-top: .8rem; }
+</style>

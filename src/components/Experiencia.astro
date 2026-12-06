@@ -1,0 +1,19 @@
+---
+import { getCollection } from 'astro:content';
+import { ui, type Lang } from '../i18n/utils';
+import ExperienciaItem from './ExperienciaItem.astro';
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang];
+const items = (await getCollection('experiencia')).sort((a, b) =>
+  (b.data.inicio).localeCompare(a.data.inicio),
+);
+---
+<section id="experiencia" class="section" aria-labelledby="h-exp">
+  <h2 class="title" id="h-exp">{t.nav.experience}</h2>
+  <ul class="list">{items.map((item) => <ExperienciaItem lang={lang} item={item} />)}</ul>
+  <p class="more"><a class="link-out" href={t.cvFile} download>{t.experience.cv} →</a></p>
+</section>
+<style>
+  .list { display: grid; gap: .6rem; margin: 0 -1.4rem; }
+  .more { margin-top: 1.5rem; }
+</style>

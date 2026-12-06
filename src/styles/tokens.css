@@ -1,0 +1,17 @@
+:root {
+  --bg: #111513;
+  --surface: #18201c;
+  --border: #2c3b34;
+  --text: #a9b8b0;
+  --text-strong: #e8efeb;
+  --muted: #8a9a92;
+  --accent: #9be7c4;
+  --accent-soft: #9be7c41a;
+  --warn: #f2c48d;
+
+  --font-sans: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
+
+  --max: 1260px;
+  --radius: 10px;
+}

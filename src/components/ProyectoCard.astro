@@ -1,0 +1,43 @@
+---
+import { Image } from 'astro:assets';
+import { ui, pick, type Lang } from '../i18n/utils';
+const { lang, item } = Astro.props as { lang: Lang; item: any };
+const d = item.data;
+const t = ui[lang];
+const link = d.demo ?? d.repo;
+---
+<li class="card proj" data-categorias={d.categorias.join(' ')}>
+  {d.captura
+    ? <Image src={d.captura} alt={pick(d, lang, 'capturaAlt') ?? ''} width={220} class="thumb" widths={[220, 440]} sizes="220px" />
+    : <div class="thumb ph" aria-hidden="true"></div>}
+  <div>
+    <h3 class="card-title">
+      {link ? <a href={link} target="_blank" rel="noopener">{d.nombre}<span class="arrow" aria-hidden="true"> ↗</span></a> : d.nombre}
+    </h3>
+    <p class="estado mono">{pick(d, lang, 'estado')}</p>
+    <p>{pick(d, lang, 'resumen')}</p>
+    <p class="decision"><strong>{pick(d, lang, 'etiquetaDecision')}:</strong> {pick(d, lang, 'decision')}</p>
+    {d.demo && d.demoAviso && <p class="aviso">{pick(d, lang, 'demoAviso')}</p>}
+    <ul class="tags">{d.tags.map((x: string) => <li class="tag">{x}</li>)}</ul>
+    {(d.demo || d.repo) && (
+      <p class="links">
+        {d.demo && <a class="link-out" href={d.demo} target="_blank" rel="noopener">{t.projects.demo} ↗</a>}
+        {d.repo && <a class="link-out" href={d.repo} target="_blank" rel="noopener">{t.projects.repo} ↗</a>}
+      </p>
+    )}
+  </div>
+</li>
+<style>
+  .proj { display: grid; gap: 1rem; }
+  @media (min-width: 640px) { .proj { grid-template-columns: 11rem 1fr; gap: 1.4rem; } }
+  .thumb { width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--border); aspect-ratio: 16 / 10; object-fit: cover; }
+  .ph { background: var(--surface); }
+  .estado { font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: .3rem 0 .6rem; }
+  .decision { margin-top: .6rem; font-size: .92rem; }
+  .decision strong { color: var(--text-strong); font-weight: 600; }
+  .aviso { margin-top: .5rem; font-size: .85rem; color: var(--warn); }
+  .links { display: flex; gap: 1.2rem; margin-top: .9rem; font-size: .9rem; }
+  .card-title a::after { content: ''; position: absolute; inset: 0; }
+  .links a { position: relative; z-index: 1; }
+  .arrow { font-weight: 400; }
+</style>

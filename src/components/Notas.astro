@@ -1,0 +1,26 @@
+---
+import { ui, type Lang } from '../i18n/utils';
+const { lang, notas } = Astro.props as { lang: Lang; notas: any[] };
+const t = ui[lang];
+const fmt = new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'es-ES', { dateStyle: 'medium', timeZone: 'UTC' });
+---
+{notas.length > 0 && (
+  <section id="notas" class="section" aria-labelledby="h-notas">
+    <h2 class="title" id="h-notas">{t.nav.notes}</h2>
+    <p class="intro">{t.notes.intro} <a class="link-out" href="/rss.xml">{t.notes.rss}</a></p>
+    <ul class="list">
+      {notas.map((n) => (
+        <li class="card">
+          <p class="mono fecha">{fmt.format(n.data.fecha)}</p>
+          <h3 class="card-title"><a href={`/notas/${n.id}/`}>{n.data.titulo}</a></h3>
+          <p>{n.data.resumen}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
+<style>
+  .list { display: grid; gap: .6rem; margin: 0 -1.4rem; }
+  .fecha { font-size: .72rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+  .card-title a::after { content: ''; position: absolute; inset: 0; }
+</style>
