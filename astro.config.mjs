@@ -10,6 +10,8 @@ export default defineConfig({
     locales: ['es', 'en'],
     routing: { prefixDefaultLocale: false },
   },
+  // Sin fuentes incrustadas como data: (la CSP solo permite font-src 'self')
+  vite: { build: { assetsInlineLimit: 0 } },
   integrations: [
     sitemap({
       i18n: { defaultLocale: 'es', locales: { es: 'es-ES', en: 'en-GB' } },
