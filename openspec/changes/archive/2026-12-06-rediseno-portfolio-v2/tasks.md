@@ -44,5 +44,5 @@
 - [x] 7.3 Navegación completa solo con teclado y contraste ≥ 4.5:1 en todo el texto.
 - [x] 7.4 Revisar en 375 px, 768 px, 1280 px y 1440 px.
 - [x] 7.5 Comprobar que el filtro funciona y que sin JavaScript se ven todos los proyectos.
-- [ ] 7.6 Desplegar previsualización, revisar y fusionar.
-- [ ] 7.7 `openspec archive rediseno-portfolio-v2`.
+- [x] 7.6 Desplegar previsualización, revisar y fusionar.
+- [x] 7.7 `openspec archive rediseno-portfolio-v2`.
