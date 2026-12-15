@@ -5,7 +5,13 @@ import ProyectoCard from './ProyectoCard.astro';
 const { lang } = Astro.props as { lang: Lang };
 const t = ui[lang];
 const items = (await getCollection('proyectos')).sort((a, b) => a.data.orden - b.data.orden);
-const filters = [['todos', t.projects.all], ['web', t.projects.web], ['android', t.projects.android], ['ia', t.projects.ia]];
+const filters = [
+  ['todos', t.projects.all],
+  ['web', t.projects.web],
+  ['android', t.projects.android],
+  ['ia', t.projects.ia],
+  ['automatizacion', t.projects.automation],
+];
 ---
 <section id="proyectos" class="section" aria-labelledby="h-proy">
   <h2 class="title" id="h-proy">{t.nav.projects}</h2>

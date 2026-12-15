@@ -7,7 +7,7 @@ const proyectos = defineCollection({
     z.object({
       nombre: z.string(),
       orden: z.number(),
-      categorias: z.array(z.enum(['web', 'android', 'ia'])).min(1),
+      categorias: z.array(z.enum(['web', 'android', 'ia', 'automatizacion'])).min(1),
       estado: z.string(),
       resumen: z.string(),
       etiquetaDecision: z.string(),

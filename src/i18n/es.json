@@ -28,7 +28,7 @@
   "projects": {
     "intro": "Proyectos desplegados y la decisión técnica que hay detrás de cada uno.",
     "filterLabel": "Filtrar proyectos",
-    "all": "Todos", "web": "Web", "android": "Android", "ia": "IA",
+    "all": "Todos", "web": "Web", "android": "Android", "ia": "IA", "automation": "Automatización",
     "demo": "Demo", "repo": "Código",
     "slowDemo": "La primera carga de la demo puede tardar hasta un minuto."
   },

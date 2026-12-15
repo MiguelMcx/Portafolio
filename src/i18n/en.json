@@ -28,7 +28,7 @@
   "projects": {
     "intro": "Deployed projects and the technical decision behind each one.",
     "filterLabel": "Filter projects",
-    "all": "All", "web": "Web", "android": "Android", "ia": "AI",
+    "all": "All", "web": "Web", "android": "Android", "ia": "AI", "automation": "Automation",
     "demo": "Demo", "repo": "Code",
     "slowDemo": "The demo's first load can take up to a minute."
   },
