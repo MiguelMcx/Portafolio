@@ -142,6 +142,20 @@ const es: Contenido = {
         alt: "Marcador de Point Counter en un reloj, con 30 a 15 en el juego",
       },
     },
+    {
+      id: "moodle-task-sync",
+      nombre: "Moodle Task Sync",
+      tipo: "Automatización personal",
+      descripcion:
+        "Herramienta que consulta tareas, entregas y notas de Moodle, sincroniza el historial con Notion y envía a Telegram un resumen de tareas pendientes, próximas entregas y notas nuevas.",
+      decisiones: [
+        "Playwright automatiza la consulta en Chromium y la sesión se inicia manualmente, sin guardar la contraseña de Moodle.",
+        "La sincronización con Notion incluye un modo de simulación para revisar los cambios antes de aplicarlos.",
+        "Se puede ejecutar a diario en un ordenador o en un servidor con Docker.",
+      ],
+      tecnologias: ["Python", "Playwright", "Notion API", "Telegram Bot API", "Docker"],
+      enlaces: [{ texto: "Ver el código", url: "https://github.com/MiguelMcx/moodle-task-sync" }],
+    },
   ],
   otros: [
     {
@@ -285,6 +299,20 @@ const en: Contenido = {
         reloj: true,
         alt: "Point Counter scoreboard on a watch, showing 30 to 15 in the game",
       },
+    },
+    {
+      id: "moodle-task-sync",
+      nombre: "Moodle Task Sync",
+      tipo: "Personal automation",
+      descripcion:
+        "A tool that retrieves Moodle assignments, submissions and grades, syncs the history with Notion, and sends Telegram summaries of pending work, upcoming deadlines and new grades.",
+      decisiones: [
+        "Playwright automates browsing in Chromium, while login is completed manually so the Moodle password is never stored.",
+        "Notion sync includes a simulation mode to review changes before applying them.",
+        "It can run daily on a computer or on a server with Docker.",
+      ],
+      tecnologias: ["Python", "Playwright", "Notion API", "Telegram Bot API", "Docker"],
+      enlaces: [{ texto: "View the code", url: "https://github.com/MiguelMcx/moodle-task-sync" }],
     },
   ],
   otros: [
