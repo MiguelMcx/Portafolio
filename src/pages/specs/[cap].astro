@@ -1,0 +1,51 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { specMeta, SPEC_ORDER } from '../../lib-specs';
+import '../../styles/specs.css';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('specs')).sort((a, b) => SPEC_ORDER.indexOf(a.id) - SPEC_ORDER.indexOf(b.id));
+  return all.map((entry, i) => ({
+    params: { cap: entry.id },
+    props: {
+      entry,
+      prev: all[i - 1] ? specMeta(all[i - 1].id, all[i - 1].body) : null,
+      next: all[i + 1] ? specMeta(all[i + 1].id, all[i + 1].body) : null,
+    },
+  }));
+}
+const { entry, prev, next } = Astro.props;
+const meta = specMeta(entry.id, entry.body);
+const { Content } = await render(entry);
+---
+<BaseLayout
+  lang="es"
+  title={`${meta.title} · Specs · Miguel Macías`}
+  description={meta.purpose}
+  path={`/specs/${entry.id}/`}
+>
+  <main id="contenido" class="specs doc">
+    <div class="top">
+      <a class="back" href="/specs/">← Todas las specs</a>
+      <span class="eyebrow">OpenSpec · {entry.id}</span>
+    </div>
+
+    <h1>{meta.title}</h1>
+    <p class="purpose">{meta.purpose}</p>
+    <div class="stats">
+      <span class="tag">{meta.requirements} requisitos</span>
+      <span class="tag">{meta.scenarios} escenarios</span>
+      <a class="raw tag" href={`/specs/${entry.id}/spec.md`}>Ver Markdown original</a>
+    </div>
+
+    <article class="prose-spec">
+      <Content />
+    </article>
+
+    <nav class="pager" aria-label="Otras specs">
+      {prev ? <a href={`/specs/${prev.id}/`}>← {prev.title}</a> : <span></span>}
+      {next ? <a href={`/specs/${next.id}/`}>{next.title} →</a> : <span></span>}
+    </nav>
+  </main>
+</BaseLayout>

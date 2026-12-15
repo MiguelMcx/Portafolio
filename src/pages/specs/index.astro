@@ -1,0 +1,61 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { specMeta, SPEC_ORDER } from '../../lib-specs';
+import '../../styles/specs.css';
+
+const specs = (await getCollection('specs'))
+  .map((s) => specMeta(s.id, s.body))
+  .sort((a, b) => SPEC_ORDER.indexOf(a.id) - SPEC_ORDER.indexOf(b.id));
+const totalReq = specs.reduce((n, s) => n + s.requirements, 0);
+const totalSc = specs.reduce((n, s) => n + s.scenarios, 0);
+---
+<BaseLayout
+  lang="es"
+  title="Specs de este sitio · Miguel Macías"
+  description="Las especificaciones de miguelmacias.dev, escritas con OpenSpec: qué debe hacer el sitio y cómo se comprueba."
+  path="/specs/"
+>
+  <main id="contenido" class="specs">
+    <div class="top">
+      <a class="back" href="/">← miguelmacias.dev</a>
+      <span class="eyebrow">OpenSpec</span>
+    </div>
+
+    <h1>Specs de este sitio</h1>
+    <p class="lead">
+      Antes de escribir una línea de código, este portfolio se especificó con <strong>OpenSpec</strong>:
+      cada capacidad dice <strong>qué debe hacer</strong> el sitio y <strong>cómo se comprueba</strong>.
+      Aquí está lo que decidí yo; el agente de IA implementó contra estas specs.
+    </p>
+    <div class="stats">
+      <span class="tag">{specs.length} capacidades</span>
+      <span class="tag">{totalReq} requisitos</span>
+      <span class="tag">{totalSc} escenarios</span>
+    </div>
+
+    <div class="grid">
+      {specs.map((s, i) => (
+        <article class="cap card">
+          <span class="n">{String(i + 1).padStart(2, '0')}</span>
+          <h2 class="card-title"><a href={`/specs/${s.id}/`}>{s.title}</a></h2>
+          <p>{s.purpose}</p>
+          <div class="meta">
+            <span class="tag">{s.requirements} requisitos</span>
+            <span class="tag">{s.scenarios} escenarios</span>
+          </div>
+          <span class="go">Leer spec →</span>
+        </article>
+      ))}
+    </div>
+
+    <section class="how" aria-labelledby="h-how">
+      <h2 id="h-how">Cómo leerlas</h2>
+      <ul>
+        <li><b>Requirement</b>: una regla que el sitio debe cumplir. <b>MUST</b> es obligatorio, <b>MUST NOT</b> está prohibido.</li>
+        <li><b>Scenario</b>: un ejemplo concreto para comprobarla, con <b>WHEN</b> (qué pasa) y <b>THEN</b> (qué debe ocurrir).</li>
+        <li>El Markdown original de cada spec también está disponible en <code>/specs/&lt;capacidad&gt;/spec.md</code>.</li>
+      </ul>
+    </section>
+  </main>
+</BaseLayout>

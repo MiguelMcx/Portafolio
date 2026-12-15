@@ -1,0 +1,43 @@
+---
+import { getCollection } from 'astro:content';
+import { ui, type Lang } from '../i18n/utils';
+import ProyectoCard from './ProyectoCard.astro';
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang];
+const items = (await getCollection('proyectos')).sort((a, b) => a.data.orden - b.data.orden);
+const filters = [['todos', t.projects.all], ['web', t.projects.web], ['android', t.projects.android], ['ia', t.projects.ia]];
+---
+<section id="proyectos" class="section" aria-labelledby="h-proy">
+  <h2 class="title" id="h-proy">{t.nav.projects}</h2>
+  <p class="intro">{t.projects.intro}</p>
+  <div class="filters js-only" role="group" aria-label={t.projects.filterLabel}>
+    {filters.map(([id, label], i) => (
+      <button type="button" data-filter={id} aria-pressed={i === 0 ? 'true' : 'false'}>{label}</button>
+    ))}
+  </div>
+  <ul class="list" id="lista-proyectos">{items.map((item) => <ProyectoCard lang={lang} item={item} />)}</ul>
+</section>
+<style>
+  .filters { gap: .5rem; flex-wrap: wrap; margin-bottom: 1.2rem; }
+  .filters button {
+    padding: .35rem 1rem; background: none; border: 1px solid var(--border); border-radius: 999px;
+    font: 500 .78rem var(--font-mono); color: var(--text);
+  }
+  .filters button:hover { border-color: var(--accent); color: var(--text-strong); }
+  .filters button[aria-pressed='true'] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+  .list { display: grid; gap: .6rem; margin: 0 -1.4rem; }
+  .list :global(li[hidden]) { display: none; }
+</style>
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const cards = document.querySelectorAll<HTMLElement>('#lista-proyectos > li');
+  buttons.forEach((b) =>
+    b.addEventListener('click', () => {
+      const f = b.dataset.filter!;
+      buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      cards.forEach((c) => {
+        c.hidden = !(f === 'todos' || (c.dataset.categorias ?? '').split(' ').includes(f));
+      });
+    }),
+  );
+</script>

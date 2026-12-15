@@ -1,0 +1,41 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Sidebar from './Sidebar.astro';
+import SobreMi from './SobreMi.astro';
+import Experiencia from './Experiencia.astro';
+import Proyectos from './Proyectos.astro';
+import Laboratorio from './Laboratorio.astro';
+import Notas from './Notas.astro';
+import Contacto from './Contacto.astro';
+import { ui, type Lang } from '../i18n/utils';
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang];
+const notas = (await getCollection('notas', ({ data }) => !data.borrador)).sort(
+  (a, b) => b.data.fecha.getTime() - a.data.fecha.getTime(),
+);
+---
+<BaseLayout lang={lang} path="/" pathEn="/en/">
+  <div class="wrap">
+    <Sidebar lang={lang} showNotes={notas.length > 0} />
+    <main id="contenido" class="main">
+      <SobreMi lang={lang} />
+      <Experiencia lang={lang} />
+      <Proyectos lang={lang} />
+      <Laboratorio lang={lang} />
+      <Notas lang={lang} notas={notas} />
+      <Contacto lang={lang} />
+      <footer class="foot mono">
+        <a href="/specs/">{t.footer.specs}</a>
+      </footer>
+    </main>
+  </div>
+</BaseLayout>
+<style>
+  .wrap { position: relative; z-index: 1; max-width: var(--max); margin: 0 auto; display: flex; flex-wrap: wrap; }
+  .main { flex: 1 1 0; min-width: min(100%, 20rem); padding: 1.5rem 1.5rem 4rem; }
+  @media (min-width: 1024px) { .main { padding: 5rem 3rem 4rem 1rem; } }
+  .foot { font-size: .8rem; }
+  .foot a { color: var(--muted); }
+  .foot a:hover { color: var(--accent); }
+</style>

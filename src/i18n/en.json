@@ -1,0 +1,54 @@
+{
+  "lang": "en",
+  "siteTitle": "Miguel Macías · Cross-platform application developer",
+  "siteDescription": "Junior developer (DAM) specialising in AI and Big Data. Deployed projects, technical decisions and local AI work. Málaga or remote.",
+  "name": "Miguel Macías",
+  "role": "Cross-platform application developer",
+  "bio": "I started in hardware and trained in cross-platform development. Now I build with AI and publish the specs of every project.",
+  "availability": "Available immediately · Málaga or remote",
+  "skip": "Skip to content",
+  "cv": "Download CV",
+  "cvFile": "/CV-Miguel-Macias-EN.pdf",
+  "nav": {
+    "aria": "Sections",
+    "about": "About",
+    "experience": "Experience",
+    "projects": "Projects",
+    "lab": "AI Lab",
+    "notes": "Notes",
+    "contact": "Contact"
+  },
+  "langSwitch": { "label": "ES", "title": "Leer en español", "href": "/" },
+  "about": {
+    "p1": "I started with hardware: an intermediate degree in Microcomputer Systems and Networks, then worked as a technician at VivaTech and Solutia.",
+    "p2": "I moved into software with the higher degree in Cross-platform Application Development at CPIFP Alan Turing, with internships at ViewNext (IBM) and Rewe Digital.",
+    "p3": "Today I specialise in Artificial Intelligence and Big Data. I care about local AI and working with OpenSpec: every project publishes its specs folder so you can see what I decide and what the agent does."
+  },
+  "experience": { "present": "Present", "cv": "See full CV" },
+  "projects": {
+    "intro": "Deployed projects and the technical decision behind each one.",
+    "filterLabel": "Filter projects",
+    "all": "All", "web": "Web", "android": "Android", "ia": "AI",
+    "demo": "Demo", "repo": "Code",
+    "slowDemo": "The demo's first load can take up to a minute."
+  },
+  "lab": {
+    "intro": "I test models locally and plan projects with OpenSpec. Every project publishes its openspec/ folder so you can see what Miguel decided and what the agent did.",
+    "terminalTitle": "local machines",
+    "tps": "tok/s",
+    "spec": "View spec",
+    "estado": { "en-curso": "In progress", "planificado": "Planned", "hecho": "Done" }
+  },
+  "notes": {
+    "intro": "One note per technical decision.",
+    "back": "Back to notes",
+    "readTime": "min read",
+    "rss": "RSS"
+  },
+  "contact": {
+    "title": "Contact",
+    "text": "I'm looking for my first job as a junior developer. Available immediately, in Málaga or remote. English B1 and driving licence B.",
+    "email": "miguelmaciasdelpino@gmail.com"
+  },
+  "footer": { "specs": "Specs of this site" }
+}

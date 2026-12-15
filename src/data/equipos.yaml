@@ -1,0 +1,8 @@
+# Equipos del laboratorio. tokensPorSegundo es opcional: si no está medido, se omite.
+- id: pc
+  nombre: PC de sobremesa
+  hardware: Ryzen 5 5600 · RTX 3060 12 GB · 16 GB RAM
+  modelo: Gemma 4 12B (Ollama)
+- id: portatil
+  nombre: HP EliteBook 845 G8
+  hardware: Cliente en red local

@@ -1,0 +1,16 @@
+---
+import { ui, type Lang } from '../i18n/utils';
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang];
+---
+<section id="sobre-mi" class="section" aria-labelledby="h-sobre-mi">
+  <h2 class="title" id="h-sobre-mi">{t.nav.about}</h2>
+  <div class="prose">
+    <p>{t.about.p1}</p>
+    <p>{t.about.p2}</p>
+    <p>{t.about.p3}</p>
+  </div>
+</section>
+<style>
+  .prose { display: grid; gap: 1.1rem; max-width: 40rem; }
+</style>

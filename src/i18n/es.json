@@ -1,0 +1,54 @@
+{
+  "lang": "es",
+  "siteTitle": "Miguel Macías · Desarrollador de aplicaciones multiplataforma",
+  "siteDescription": "Desarrollador junior (DAM) especializado en IA y Big Data. Proyectos desplegados, decisiones técnicas y trabajo con IA local. Málaga o remoto.",
+  "name": "Miguel Macías",
+  "role": "Desarrollador de aplicaciones multiplataforma",
+  "bio": "Vengo del hardware y me formé en desarrollo multiplataforma. Ahora construyo con IA y publico las specs de cada proyecto.",
+  "availability": "Disponibilidad inmediata · Málaga o remoto",
+  "skip": "Saltar al contenido",
+  "cv": "Descargar CV",
+  "cvFile": "/CV-Miguel-Macias-ES.pdf",
+  "nav": {
+    "aria": "Secciones",
+    "about": "Sobre mí",
+    "experience": "Experiencia",
+    "projects": "Proyectos",
+    "lab": "Laboratorio IA",
+    "notes": "Notas",
+    "contact": "Contacto"
+  },
+  "langSwitch": { "label": "EN", "title": "Read in English", "href": "/en/" },
+  "about": {
+    "p1": "Empecé por el hardware: Grado Medio en Sistemas Microinformáticos y Redes, y después trabajo como técnico en VivaTech y Solutia.",
+    "p2": "Di el salto al software con el Grado Superior en Desarrollo de Aplicaciones Multiplataforma en el CPIFP Alan Turing, con prácticas en ViewNext (IBM) y Rewe Digital.",
+    "p3": "Hoy me especializo en Inteligencia Artificial y Big Data. Me interesa la IA local y trabajar con OpenSpec: cada proyecto publica su carpeta de specs para que se vea qué decido yo y qué hace el agente."
+  },
+  "experience": { "present": "Actualidad", "cv": "Ver CV completo" },
+  "projects": {
+    "intro": "Proyectos desplegados y la decisión técnica que hay detrás de cada uno.",
+    "filterLabel": "Filtrar proyectos",
+    "all": "Todos", "web": "Web", "android": "Android", "ia": "IA",
+    "demo": "Demo", "repo": "Código",
+    "slowDemo": "La primera carga de la demo puede tardar hasta un minuto."
+  },
+  "lab": {
+    "intro": "Pruebo modelos en local y planifico los proyectos con OpenSpec. Cada proyecto publica su carpeta openspec/ para que se vea qué decidió Miguel y qué hizo el agente.",
+    "terminalTitle": "equipos locales",
+    "tps": "tok/s",
+    "spec": "Ver spec",
+    "estado": { "en-curso": "En curso", "planificado": "Planificado", "hecho": "Hecho" }
+  },
+  "notes": {
+    "intro": "Una nota por decisión técnica.",
+    "back": "Volver a notas",
+    "readTime": "min de lectura",
+    "rss": "RSS"
+  },
+  "contact": {
+    "title": "Contacto",
+    "text": "Busco mi primer puesto como desarrollador junior. Disponibilidad inmediata, en Málaga o en remoto. Inglés B1 y carné B.",
+    "email": "miguelmaciasdelpino@gmail.com"
+  },
+  "footer": { "specs": "Specs de este sitio" }
+}

@@ -1,0 +1,103 @@
+---
+import '@fontsource/instrument-sans/400.css';
+import '@fontsource/instrument-sans/600.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/500.css';
+import '../styles/global.css';
+import '../styles/sections.css';
+import { ui, SITE, SOCIAL, type Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  description?: string;
+  /** Ruta de la página en español, p. ej. "/" o "/notas/x/" */
+  path?: string;
+  /** Ruta de la página en inglés; si falta no se emite hreflang en */
+  pathEn?: string;
+}
+const { lang, path = '/', pathEn } = Astro.props;
+const t = ui[lang];
+const title = Astro.props.title ?? t.siteTitle;
+const description = Astro.props.description ?? t.siteDescription;
+const url = new URL(lang === 'en' && pathEn ? pathEn : path, SITE).href;
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: t.name,
+  jobTitle: t.role,
+  url: SITE,
+  address: { '@type': 'PostalAddress', addressLocality: 'Málaga', addressCountry: 'ES' },
+  sameAs: [SOCIAL.github, SOCIAL.linkedin],
+};
+---
+<!doctype html>
+<html lang={t.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#111513" />
+    <link rel="canonical" href={url} />
+    <link rel="alternate" hreflang="es" href={new URL(path, SITE).href} />
+    {pathEn && <link rel="alternate" hreflang="en" href={new URL(pathEn, SITE).href} />}
+    {pathEn && <link rel="alternate" hreflang="x-default" href={new URL(path, SITE).href} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={`${SITE}/img/og.png`} />
+    <meta property="og:locale" content={lang === 'en' ? 'en_GB' : 'es_ES'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="alternate" type="application/rss+xml" title="Notas" href="/rss.xml" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <script type="application/ld+json" set:html={JSON.stringify(person)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">{t.skip}</a>
+    <div class="glow" aria-hidden="true"></div>
+    <slot />
+  </body>
+</html>
+
+<style is:global>
+  .glow {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    display: none;
+  }
+  @media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .glow {
+      display: block;
+      background: radial-gradient(560px at var(--x, 50%) var(--y, 30%), rgb(155 231 196 / 0.07), transparent 70%);
+    }
+  }
+  .js-only { display: none; }
+  .js .js-only { display: flex; }
+</style>
+
+<script>
+  // Brillo que sigue al cursor: solo con puntero fino y sin movimiento reducido.
+  const fine = matchMedia('(pointer: fine)').matches;
+  const calm = matchMedia('(prefers-reduced-motion: no-preference)').matches;
+  if (fine && calm) {
+    let frame = 0;
+    let x = 0;
+    let y = 0;
+    addEventListener('pointermove', (e) => {
+      x = e.clientX;
+      y = e.clientY;
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        document.documentElement.style.setProperty('--x', `${x}px`);
+        document.documentElement.style.setProperty('--y', `${y}px`);
+        frame = 0;
+      });
+    });
+  }
+</script>
