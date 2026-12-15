@@ -1,17 +1,26 @@
 :root {
-  --bg: #111513;
-  --surface: #18201c;
-  --border: #2c3b34;
-  --text: #a9b8b0;
-  --text-strong: #e8efeb;
-  --muted: #8a9a92;
-  --accent: #9be7c4;
-  --accent-soft: #9be7c41a;
-  --warn: #f2c48d;
+  --bg: #0b120e;
+  --bg-soft: #0d1a12;
+  --surface: #12211a;
+  --border: #22382c;
+  --text: #eef5ee;
+  --text-soft: #a7bca9;
+  --text-faint: #7d9683;
+  --mint: #5eead4;
+  --mint-strong: #2dd4bf;
+  --sand: #e8c48a;
+  --sand-strong: #c99e5f;
 
-  --font-sans: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --text-strong: var(--text);
+  --muted: var(--text-soft);
+  --accent: var(--mint);
+  --accent-soft: #5eead41a;
+  --warn: var(--sand);
+
+  --font-heading: 'Sora', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-sans: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
 
-  --max: 1260px;
+  --max: 1150px;
   --radius: 10px;
 }

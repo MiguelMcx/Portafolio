@@ -7,7 +7,7 @@ resumen: Asistente que responde preguntas sobre la convocatoria 2026 de Tropa y 
 etiquetaDecision: Decisión técnica
 decision: Recupera fragmentos relevantes con embeddings multilingües y ChromaDB; solo responde con contexto suficiente, cita las páginas del BOE y evalúa la recuperación con preguntas etiquetadas.
 tags: [Python, PyMuPDF, sentence-transformers, ChromaDB, Gemini]
-captura: ../../assets/img/imagenrag.jpg
+captura: ../../assets/img/imagenrag-1280.webp
 capturaAlt: Ilustración de RAG Tropa y Marinería que muestra el PDF del BOE y una respuesta del asistente.
 repo: https://github.com/MiguelMcx/rag-tropa-marineria
 en:

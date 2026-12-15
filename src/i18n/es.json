@@ -9,11 +9,36 @@
   "skip": "Saltar al contenido",
   "cv": "Descargar CV",
   "cvFile": "/CV-Miguel-Macias-ES.pdf",
+  "kickers": {
+    "hero": "Hardware → software → IA local",
+    "about": "Perfil",
+    "experience": "Trayectoria",
+    "projects": "Trabajo seleccionado",
+    "skills": "Stack técnico",
+    "lab": "IA local",
+    "notes": "Notas",
+    "contact": "Hablemos"
+  },
+  "hero": {
+    "lead": "Vengo del hardware, construyo aplicaciones y ahora exploro la IA local. Comparto las decisiones y las specs detrás de cada proyecto.",
+    "terminalSummary": "Mi PC de sobremesa ejecuta Gemma 4 12B con Ollama; mi HP EliteBook 845 G8 se conecta como cliente en la red local.",
+    "terminalStatus": "Entorno local configurado"
+  },
+  "skills": {
+    "intro": "Tecnologías que uso en proyectos y áreas que estoy desarrollando.",
+    "groups": [
+      { "title": "Lenguajes", "items": ["Java", "Kotlin", "TypeScript", "Python"] },
+      { "title": "Frameworks", "items": ["Angular", "Spring Boot", "React", "Next.js", "Jetpack Compose", "Astro"] },
+      { "title": "Datos e IA", "items": ["OpenCV", "ONNX", "ChromaDB", "sentence-transformers", "Ollama", "Gemini", "RAG"] },
+      { "title": "Herramientas", "items": ["GitHub Actions", "Docker", "n8n", "Supabase", "Stripe", "Playwright", "Notion", "Telegram"] }
+    ]
+  },
   "nav": {
     "aria": "Secciones",
     "about": "Sobre mí",
     "experience": "Experiencia",
     "projects": "Proyectos",
+    "skills": "Habilidades",
     "lab": "Laboratorio IA",
     "notes": "Notas",
     "contact": "Contacto"
@@ -33,7 +58,7 @@
     "slowDemo": "La primera carga de la demo puede tardar hasta un minuto."
   },
   "lab": {
-    "intro": "Pruebo modelos en local y planifico los proyectos con OpenSpec. Cada proyecto publica su carpeta openspec/ para que se vea qué decidió Miguel y qué hizo el agente.",
+    "intro": "Pruebo modelos en local y planifico proyectos con OpenSpec. Publico la carpeta openspec/ de cada proyecto para que se vea qué decido y qué implementa el agente.",
     "terminalTitle": "equipos locales",
     "tps": "tok/s",
     "spec": "Ver spec",

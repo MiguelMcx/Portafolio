@@ -7,7 +7,7 @@ resumen: Marcador de pádel y tenis para Wear OS y Android. Sin anuncios ni cuen
 etiquetaDecision: Decisión
 decision: El motor de reglas vive en un módulo aparte, compartido entre el reloj y el móvil, y se prueba por separado, con CI en GitHub Actions.
 tags: [Kotlin, Jetpack Compose, Wear OS]
-captura: ../../assets/img/point-counter.png
+captura: ../../assets/img/point-counter-1280.webp
 capturaAlt: Marcador de Point Counter en un reloj, con 30 a 15 en el juego
 repo: https://github.com/MiguelMcx/PointCounter
 destacado: true

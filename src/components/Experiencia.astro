@@ -9,11 +9,12 @@ const items = (await getCollection('experiencia')).sort((a, b) =>
 );
 ---
 <section id="experiencia" class="section" aria-labelledby="h-exp">
+  <p class="kicker mono">{t.kickers.experience}</p>
   <h2 class="title" id="h-exp">{t.nav.experience}</h2>
   <ul class="list">{items.map((item) => <ExperienciaItem lang={lang} item={item} />)}</ul>
   <p class="more"><a class="link-out" href={t.cvFile} download>{t.experience.cv} →</a></p>
 </section>
 <style>
-  .list { display: grid; gap: .6rem; margin: 0 -1.4rem; }
+  .list { display: grid; gap: .6rem; margin: 0; }
   .more { margin-top: 1.5rem; }
 </style>

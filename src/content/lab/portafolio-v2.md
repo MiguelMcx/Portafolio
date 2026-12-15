@@ -2,9 +2,9 @@
 titulo: Este portfolio
 orden: 1
 estado: en-curso
-descripcion: Rediseño planificado y construido con OpenSpec. Las specs del propio sitio están publicadas.
+descripcion: Estoy rediseñando este portfolio con OpenSpec y publico las specs del sitio.
 spec: /specs/
 en:
   titulo: This portfolio
-  descripcion: Redesign planned and built with OpenSpec. The site's own specs are published.
+  descripcion: I'm redesigning this portfolio with OpenSpec and publishing its specs.
 ---

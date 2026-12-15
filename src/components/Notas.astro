@@ -6,6 +6,7 @@ const fmt = new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'es-ES', { dateSty
 ---
 {notas.length > 0 && (
   <section id="notas" class="section" aria-labelledby="h-notas">
+    <p class="kicker mono">{t.kickers.notes}</p>
     <h2 class="title" id="h-notas">{t.nav.notes}</h2>
     <p class="intro">{t.notes.intro} <a class="link-out" href="/rss.xml">{t.notes.rss}</a></p>
     <ul class="list">
@@ -20,7 +21,7 @@ const fmt = new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'es-ES', { dateSty
   </section>
 )}
 <style>
-  .list { display: grid; gap: .6rem; margin: 0 -1.4rem; }
+  .list { display: grid; gap: .6rem; margin: 0; }
   .fecha { font-size: .72rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
   .card-title a::after { content: ''; position: absolute; inset: 0; }
 </style>

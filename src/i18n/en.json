@@ -9,11 +9,36 @@
   "skip": "Skip to content",
   "cv": "Download CV",
   "cvFile": "/CV-Miguel-Macias-EN.pdf",
+  "kickers": {
+    "hero": "Hardware → software → local AI",
+    "about": "Profile",
+    "experience": "Experience",
+    "projects": "Selected work",
+    "skills": "Technical skills",
+    "lab": "Local AI",
+    "notes": "Notes",
+    "contact": "Get in touch"
+  },
+  "hero": {
+    "lead": "I came from hardware, build applications, and now explore local AI. I share the decisions and specs behind every project.",
+    "terminalSummary": "My desktop PC runs Gemma 4 12B with Ollama; my HP EliteBook 845 G8 connects as a client on the local network.",
+    "terminalStatus": "Local environment configured"
+  },
+  "skills": {
+    "intro": "Technologies I use in projects and areas I am developing.",
+    "groups": [
+      { "title": "Languages", "items": ["Java", "Kotlin", "TypeScript", "Python"] },
+      { "title": "Frameworks", "items": ["Angular", "Spring Boot", "React", "Next.js", "Jetpack Compose", "Astro"] },
+      { "title": "Data & AI", "items": ["OpenCV", "ONNX", "ChromaDB", "sentence-transformers", "Ollama", "Gemini", "RAG"] },
+      { "title": "Tools", "items": ["GitHub Actions", "Docker", "n8n", "Supabase", "Stripe", "Playwright", "Notion", "Telegram"] }
+    ]
+  },
   "nav": {
     "aria": "Sections",
     "about": "About",
     "experience": "Experience",
     "projects": "Projects",
+    "skills": "Skills",
     "lab": "AI Lab",
     "notes": "Notes",
     "contact": "Contact"
@@ -33,7 +58,7 @@
     "slowDemo": "The demo's first load can take up to a minute."
   },
   "lab": {
-    "intro": "I test models locally and plan projects with OpenSpec. Every project publishes its openspec/ folder so you can see what Miguel decided and what the agent did.",
+    "intro": "I test models locally and plan projects with OpenSpec. I publish each project's openspec/ folder so you can see which decisions are mine and what the agent implements.",
     "terminalTitle": "local machines",
     "tps": "tok/s",
     "spec": "View spec",

@@ -1,29 +1,17 @@
 ---
 import { getCollection } from 'astro:content';
 import { ui, pick, type Lang } from '../i18n/utils';
+import Terminal from './Terminal.astro';
 const { lang } = Astro.props as { lang: Lang };
 const t = ui[lang];
 const equipos = await getCollection('equipos');
 const items = (await getCollection('lab')).sort((a, b) => a.data.orden - b.data.orden);
 ---
 <section id="laboratorio" class="section" aria-labelledby="h-lab">
+  <p class="kicker mono">{t.kickers.lab}</p>
   <h2 class="title" id="h-lab">{t.nav.lab}</h2>
   <p class="intro">{t.lab.intro}</p>
-  {equipos.length > 0 && (
-    <figure class="term" aria-label={t.lab.terminalTitle}>
-      <figcaption class="mono">$ {t.lab.terminalTitle}</figcaption>
-      <ul class="mono">
-        {equipos.map((e) => (
-          <li>
-            <span class="n">{e.data.nombre}</span>
-            {e.data.hardware && <span class="h">{e.data.hardware}</span>}
-            {e.data.modelo && <span class="m">{e.data.modelo}</span>}
-            {e.data.tokensPorSegundo !== undefined && <span class="t">{e.data.tokensPorSegundo} {t.lab.tps}</span>}
-          </li>
-        ))}
-      </ul>
-    </figure>
-  )}
+  {equipos.length > 0 && <div class="lab-terminal"><Terminal lang={lang} equipos={equipos} /></div>}
   <ul class="list">
     {items.map((i) => (
       <li class="card">
@@ -37,14 +25,8 @@ const items = (await getCollection('lab')).sort((a, b) => a.data.orden - b.data.
   </ul>
 </section>
 <style>
-  .term { background: #0b0f0d; border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.2rem; margin-bottom: 1.5rem; font-size: .82rem; overflow-x: auto; }
-  .term figcaption { color: var(--accent); margin-bottom: .6rem; }
-  .term li { display: flex; gap: 1.5rem; flex-wrap: wrap; padding: .15rem 0; }
-  .n { color: var(--text-strong); min-width: 9rem; }
-  .h { color: var(--muted); }
-  .m { color: var(--accent); }
-  .t { color: var(--accent); margin-left: auto; }
-  .list { display: grid; gap: .6rem; margin: 0 -1.4rem; }
+  .lab-terminal { margin-bottom: 1.5rem; }
+  .list { display: grid; gap: .6rem; margin: 0; }
   .card-title .tag { margin-left: .6rem; vertical-align: middle; }
   .sp { margin-top: .6rem; }
 </style>

@@ -7,7 +7,7 @@ resumen: Consulta tareas, entregas y notas de Moodle, sincroniza el historial co
 etiquetaDecision: Decisión técnica
 decision: La sesión de Moodle se inicia manualmente sin guardar la contraseña; la sincronización con Notion permite simular cambios antes de aplicarlos y se puede programar con Docker.
 tags: [Python, Playwright, Notion, Telegram, Docker]
-captura: ../../assets/img/moodle-task-sync.png
+captura: ../../assets/img/moodle-task-sync-1280.webp
 capturaAlt: Ilustración de Moodle Task Sync conectando Moodle con Notion y Telegram.
 repo: https://github.com/MiguelMcx/moodle-task-sync
 en:

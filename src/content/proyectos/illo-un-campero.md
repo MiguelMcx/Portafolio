@@ -7,7 +7,7 @@ resumen: Plataforma de pedidos online para restaurantes locales. Web en Angular,
 etiquetaDecision: Mi parte
 decision: Backend y API REST, diseño inicial de la web, una parte de la app Android, documentación y presentación. Migramos la autenticación de Firebase a Supabase y protegimos la API con filtro JWT, rate limiting y cabeceras de seguridad.
 tags: [Angular, Spring Boot, Java 21, Kotlin, Supabase, Stripe]
-captura: ../../assets/img/illo-un-campero.png
+captura: ../../assets/img/illo-un-campero-1280.webp
 capturaAlt: Página de inicio de Illo Un Campero, con un campero y el botón Pedir ahora
 demo: https://illouncampero.vercel.app
 demoAviso: La primera carga de la demo puede tardar hasta un minuto.

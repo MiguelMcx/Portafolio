@@ -13,7 +13,7 @@ const proyectos = defineCollection({
       etiquetaDecision: z.string(),
       decision: z.string(),
       tags: z.array(z.string()),
-      captura: image().optional(),
+      captura: image(),
       capturaAlt: z.string().optional(),
       demo: z.string().url().optional(),
       demoAviso: z.string().optional(),

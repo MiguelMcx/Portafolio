@@ -7,7 +7,7 @@ resumen: Visión por computador que detecta y difumina rostros en tiempo real de
 etiquetaDecision: Decisión
 decision: El detector (YuNet, ONNX) se ejecuta en local sobre CPU, sin depender de servicios externos de IA.
 tags: [Python, OpenCV, ONNX]
-captura: ../../assets/img/blurred-faces.png
+captura: ../../assets/img/blurred-faces-1280.webp
 capturaAlt: Imagen de la webcam con la cara de la persona pixelada por la aplicación
 repo: https://github.com/MiguelMcx/Blurred-Faces
 en:

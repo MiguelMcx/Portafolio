@@ -2,7 +2,7 @@
 titulo: Campero-Bot
 orden: 2
 estado: planificado
-descripcion: Asistente con RAG y llamadas a herramientas sobre la carta de Illo Un Campero.
+descripcion: Estoy planificando un asistente con RAG y llamadas a herramientas para consultar la carta de Illo Un Campero.
 en:
-  descripcion: Assistant with RAG and tool calling over the Illo Un Campero menu.
+  descripcion: I'm planning a RAG assistant with tool calling to answer questions about the Illo Un Campero menu.
 ---

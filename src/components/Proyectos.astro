@@ -14,6 +14,7 @@ const filters = [
 ];
 ---
 <section id="proyectos" class="section" aria-labelledby="h-proy">
+  <p class="kicker mono">{t.kickers.projects}</p>
   <h2 class="title" id="h-proy">{t.nav.projects}</h2>
   <p class="intro">{t.projects.intro}</p>
   <div class="filters js-only" role="group" aria-label={t.projects.filterLabel}>
@@ -21,7 +22,7 @@ const filters = [
       <button type="button" data-filter={id} aria-pressed={i === 0 ? 'true' : 'false'}>{label}</button>
     ))}
   </div>
-  <ul class="list" id="lista-proyectos">{items.map((item) => <ProyectoCard lang={lang} item={item} />)}</ul>
+  <ul class="list" id="lista-proyectos">{items.map((item, index) => <ProyectoCard lang={lang} item={item} index={index} />)}</ul>
 </section>
 <style>
   .filters { gap: .5rem; flex-wrap: wrap; margin-bottom: 1.2rem; }
@@ -31,7 +32,7 @@ const filters = [
   }
   .filters button:hover { border-color: var(--accent); color: var(--text-strong); }
   .filters button[aria-pressed='true'] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
-  .list { display: grid; gap: .6rem; margin: 0 -1.4rem; }
+  .list { display: grid; gap: 1.2rem; margin: 0; }
   .list :global(li[hidden]) { display: none; }
 </style>
 <script>
