@@ -1,0 +1,64 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { ui, type Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+  equipos: CollectionEntry<'equipos'>[];
+}
+const { lang, equipos } = Astro.props;
+const t = ui[lang];
+---
+<figure class="terminal mono" aria-label={t.hero.terminalSummary}>
+  <figcaption><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>{t.lab.terminalTitle}</figcaption>
+  <p class="command"><span aria-hidden="true">$</span> ollama list</p>
+  <ul>
+    {equipos.map((equipo) => (
+      <li class="terminal-line">
+        <span class="key">{equipo.data.nombre}</span>
+        <span class="value">{equipo.data.hardware}</span>
+        {equipo.data.modelo && <span class="model">{equipo.data.modelo}</span>}
+      </li>
+    ))}
+  </ul>
+  <p class="status"><span aria-hidden="true">●</span>{t.hero.terminalStatus}</p>
+</figure>
+
+<style>
+  .terminal {
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface);
+    box-shadow: 0 24px 70px rgb(0 0 0 / .24);
+    color: var(--text-soft);
+    font-size: clamp(.68rem, 1.15vw, .82rem);
+  }
+  figcaption {
+    display: flex;
+    align-items: center;
+    gap: .85rem;
+    padding: .8rem 1rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--sand);
+    font-size: .72rem;
+  }
+  .lights { display: flex; gap: .32rem; }
+  .lights i { width: .48rem; height: .48rem; border-radius: 50%; background: var(--sand-strong); }
+  .lights i:first-child { background: #e48676; }
+  .lights i:last-child { background: var(--mint); }
+  .command { padding: 1.1rem 1.1rem .7rem; color: var(--text); }
+  .command span { margin-right: .55rem; color: var(--mint); }
+  ul { display: grid; gap: .8rem; padding: .7rem 1.1rem 1rem; }
+  .terminal-line { display: grid; gap: .28rem; }
+  .key { color: var(--text); }
+  .value { color: var(--text-soft); }
+  .model { color: var(--mint); }
+  .status { padding: .8rem 1.1rem; border-top: 1px solid var(--border); color: var(--sand); }
+  .status span { margin-right: .55rem; color: var(--mint); font-size: .65rem; }
+  @media (prefers-reduced-motion: no-preference) {
+    .js .terminal-line { clip-path: inset(0 100% 0 0); animation: terminal-type .8s steps(32, end) both; }
+    .js .terminal-line:nth-child(2) { animation-delay: .12s; }
+  }
+  @keyframes terminal-type { to { clip-path: inset(0); } }
+</style>

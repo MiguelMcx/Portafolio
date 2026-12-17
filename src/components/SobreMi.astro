@@ -4,6 +4,7 @@ const { lang } = Astro.props as { lang: Lang };
 const t = ui[lang];
 ---
 <section id="sobre-mi" class="section" aria-labelledby="h-sobre-mi">
+  <p class="kicker mono">{t.kickers.about}</p>
   <h2 class="title" id="h-sobre-mi">{t.nav.about}</h2>
   <div class="prose">
     <p>{t.about.p1}</p>

@@ -9,11 +9,36 @@
   "skip": "Skip to content",
   "cv": "Download CV",
   "cvFile": "/CV-Miguel-Macias-EN.pdf",
+  "kickers": {
+    "hero": "Hardware → software → local AI",
+    "about": "Profile",
+    "experience": "Experience",
+    "projects": "Selected work",
+    "skills": "Technical skills",
+    "lab": "Local AI",
+    "notes": "Notes",
+    "contact": "Get in touch"
+  },
+  "hero": {
+    "lead": "I came from hardware, build applications, and now explore local AI. I share the decisions and specs behind every project.",
+    "terminalSummary": "My desktop PC runs Gemma 4 12B with Ollama; my HP EliteBook 845 G8 connects as a client on the local network.",
+    "terminalStatus": "Local environment configured"
+  },
+  "skills": {
+    "intro": "Technologies I use in projects and areas I am developing.",
+    "groups": [
+      { "title": "Languages", "items": ["Java", "Kotlin", "TypeScript", "Python"] },
+      { "title": "Frameworks", "items": ["Angular", "Spring Boot", "React", "Next.js", "Jetpack Compose", "Astro"] },
+      { "title": "Data & AI", "items": ["OpenCV", "ONNX", "ChromaDB", "sentence-transformers", "Ollama", "Gemini", "RAG"] },
+      { "title": "Tools", "items": ["GitHub Actions", "Docker", "n8n", "Supabase", "Stripe", "Playwright", "Notion", "Telegram"] }
+    ]
+  },
   "nav": {
     "aria": "Sections",
     "about": "About",
     "experience": "Experience",
     "projects": "Projects",
+    "skills": "Skills",
     "lab": "AI Lab",
     "notes": "Notes",
     "contact": "Contact"
@@ -28,7 +53,7 @@
   "projects": {
     "intro": "Deployed projects and the technical decision behind each one.",
     "filterLabel": "Filter projects",
-    "all": "All", "web": "Web", "android": "Android", "ia": "AI",
+    "all": "All", "web": "Web", "android": "Android", "ia": "AI", "automation": "Automation",
     "demo": "Demo", "repo": "Code",
     "slowDemo": "The demo's first load can take up to a minute."
   },

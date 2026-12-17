@@ -4,6 +4,7 @@ const { lang } = Astro.props as { lang: Lang };
 const t = ui[lang];
 ---
 <section id="contacto" class="section" aria-labelledby="h-contacto">
+  <p class="kicker mono">{t.kickers.contact}</p>
   <h2 class="title" id="h-contacto">{t.contact.title}</h2>
   <p class="intro">{t.contact.text}</p>
   <p class="mail"><a class="link-out" href={`mailto:${t.contact.email}`}>{t.contact.email}</a></p>

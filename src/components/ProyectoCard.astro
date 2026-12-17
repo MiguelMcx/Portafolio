@@ -1,16 +1,20 @@
 ---
 import { Image } from 'astro:assets';
 import { ui, pick, type Lang } from '../i18n/utils';
-const { lang, item } = Astro.props as { lang: Lang; item: any };
+import type { CollectionEntry } from 'astro:content';
+
+const { lang, item, index } = Astro.props as {
+  lang: Lang;
+  item: CollectionEntry<'proyectos'>;
+  index: number;
+};
 const d = item.data;
 const t = ui[lang];
 const link = d.demo ?? d.repo;
 ---
 <li class="card proj" data-categorias={d.categorias.join(' ')}>
-  {d.captura
-    ? <Image src={d.captura} alt={pick(d, lang, 'capturaAlt') ?? ''} width={220} class="thumb" widths={[220, 440]} sizes="220px" />
-    : <div class="thumb ph" aria-hidden="true"></div>}
-  <div>
+  <Image src={d.captura} alt={pick(d, lang, 'capturaAlt') ?? d.nombre} width={1280} height={800} widths={[640, 1280]} sizes="(min-width: 1150px) 570px, (min-width: 761px) 52vw, calc(100vw - 4rem)" format="webp" loading={index === 0 ? 'eager' : 'lazy'} decoding="async" class="thumb" />
+  <div class="details">
     <h3 class="card-title">
       {link ? <a href={link} target="_blank" rel="noopener">{d.nombre}<span class="arrow" aria-hidden="true"> ↗</span></a> : d.nombre}
     </h3>
@@ -28,11 +32,30 @@ const link = d.demo ?? d.repo;
   </div>
 </li>
 <style>
-  .proj { display: grid; gap: 1rem; }
-  @media (min-width: 640px) { .proj { grid-template-columns: 11rem 1fr; gap: 1.4rem; } }
-  .thumb { width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--border); aspect-ratio: 16 / 10; object-fit: cover; }
-  .ph { background: var(--surface); }
-  .estado { font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: .3rem 0 .6rem; }
+  .proj {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+    align-items: center;
+    gap: clamp(1.25rem, 3vw, 2.5rem);
+    padding: clamp(1rem, 3vw, 2rem);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-soft);
+  }
+  .proj:nth-child(even) { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+  .proj:nth-child(even) .thumb { grid-column: 2; }
+  .proj:nth-child(even) .details { grid-column: 1; grid-row: 1; }
+  .thumb {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: contain;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+  }
+  .estado { font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--sand); margin: .4rem 0 .8rem; }
+  .details > p { line-height: 1.65; }
   .decision { margin-top: .6rem; font-size: .92rem; }
   .decision strong { color: var(--text-strong); font-weight: 600; }
   .aviso { margin-top: .5rem; font-size: .85rem; color: var(--warn); }
@@ -40,4 +63,9 @@ const link = d.demo ?? d.repo;
   .card-title a::after { content: ''; position: absolute; inset: 0; }
   .links a { position: relative; z-index: 1; }
   .arrow { font-weight: 400; }
+  @media (max-width: 760px) {
+    .proj, .proj:nth-child(even) { grid-template-columns: minmax(0, 1fr); }
+    .proj:nth-child(even) .thumb, .proj:nth-child(even) .details { grid-column: 1; }
+    .proj:nth-child(even) .details { grid-row: auto; }
+  }
 </style>

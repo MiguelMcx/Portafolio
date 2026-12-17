@@ -1,0 +1,27 @@
+---
+import { ui, type Lang } from '../i18n/utils';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang];
+---
+<section id="habilidades" class="section" aria-labelledby="h-habilidades">
+  <p class="kicker mono">{t.kickers.skills}</p>
+  <h2 class="title" id="h-habilidades">{t.nav.skills}</h2>
+  <p class="intro">{t.skills.intro}</p>
+  <div class="groups">
+    {t.skills.groups.map((group) => (
+      <article class="group">
+        <h3>{group.title}</h3>
+        <ul class="tags">{group.items.map((skill) => <li class="tag">{skill}</li>)}</ul>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; }
+  .group { padding: 1.2rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+  .group h3 { font-size: 1rem; }
+  .tags { margin-top: .8rem; }
+  @media (max-width: 520px) { .groups { grid-template-columns: 1fr; } }
+</style>

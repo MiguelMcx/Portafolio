@@ -7,7 +7,7 @@ resumen: Obtiene posibles clientes de Google Maps, los normaliza y clasifica, le
 etiquetaDecision: Decisión
 decision: Todo el flujo es una automatización en n8n, con clasificación en dos pasos.
 tags: [n8n, Automatización]
-captura: ../../assets/img/n8n.jpg
+captura: ../../assets/img/n8n-1280.webp
 capturaAlt: Flujo de n8n que obtiene leads, los normaliza, los compara con clientes actuales y crea un mensaje personalizado con IA
 en:
   estado: Automated workflow

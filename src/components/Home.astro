@@ -2,9 +2,11 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Sidebar from './Sidebar.astro';
+import Hero from './Hero.astro';
 import SobreMi from './SobreMi.astro';
 import Experiencia from './Experiencia.astro';
 import Proyectos from './Proyectos.astro';
+import Habilidades from './Habilidades.astro';
 import Laboratorio from './Laboratorio.astro';
 import Notas from './Notas.astro';
 import Contacto from './Contacto.astro';
@@ -19,9 +21,11 @@ const notas = (await getCollection('notas', ({ data }) => !data.borrador)).sort(
   <div class="wrap">
     <Sidebar lang={lang} showNotes={notas.length > 0} />
     <main id="contenido" class="main">
+      <Hero lang={lang} />
       <SobreMi lang={lang} />
       <Experiencia lang={lang} />
       <Proyectos lang={lang} />
+      <Habilidades lang={lang} />
       <Laboratorio lang={lang} />
       <Notas lang={lang} notas={notas} />
       <Contacto lang={lang} />
@@ -32,10 +36,34 @@ const notas = (await getCollection('notas', ({ data }) => !data.borrador)).sort(
   </div>
 </BaseLayout>
 <style>
-  .wrap { position: relative; z-index: 1; max-width: var(--max); margin: 0 auto; display: flex; flex-wrap: wrap; }
-  .main { flex: 1 1 0; min-width: min(100%, 20rem); padding: 1.5rem 1.5rem 4rem; }
-  @media (min-width: 1024px) { .main { padding: 5rem 3rem 4rem 1rem; } }
+  .wrap { position: relative; z-index: 1; max-width: var(--max); margin: 0 auto; }
+  .main { padding: 2rem clamp(1rem, 3vw, 2rem) 4rem; }
   .foot { font-size: .8rem; }
   .foot a { color: var(--muted); }
   .foot a:hover { color: var(--accent); }
 </style>
+
+<script>
+  const targets = Array.from(document.querySelectorAll<HTMLElement>('.section, .section .card'));
+  if (
+    window.matchMedia('(prefers-reduced-motion: no-preference)').matches &&
+    'IntersectionObserver' in window
+  ) {
+    const observer = new IntersectionObserver(
+      (entries, currentObserver) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.remove('will-reveal');
+          entry.target.classList.add('is-revealed');
+          currentObserver.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -24px 0px' },
+    );
+    targets.forEach((target) => {
+      target.classList.add('will-reveal');
+      observer.observe(target);
+    });
+    document.documentElement.classList.add('has-scroll-reveal');
+  }
+</script>

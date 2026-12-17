@@ -1,13 +1,24 @@
 /* Estilos compartidos por las secciones */
-.section { padding: 0 0 5rem; scroll-margin-top: 4rem; }
-.section > h2.title {
-  font: 500 .8rem var(--font-mono);
-  letter-spacing: .12em;
+.section { padding: 0 0 5rem; scroll-margin-top: 7rem; }
+.kicker {
+  margin-bottom: .65rem;
+  color: var(--sand);
+  font: 500 .72rem/1.5 var(--font-mono);
+  letter-spacing: .1em;
   text-transform: uppercase;
-  color: var(--text-strong);
-  margin-bottom: 1.8rem;
 }
-@media (min-width: 1024px) { .section > h2.title { position: static; } }
+.section > h2.title {
+  font: 700 clamp(2rem, 4.5vw, 2.8rem)/1.1 var(--font-heading);
+  letter-spacing: -.045em;
+  color: var(--text-strong);
+  margin-bottom: .9rem;
+}
+.has-scroll-reveal .will-reveal { opacity: 0; transform: translateY(12px); }
+.has-scroll-reveal .is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity .55s ease, transform .55s ease;
+}
 .intro { margin-bottom: 1.8rem; max-width: 38rem; }
 .card {
   position: relative;

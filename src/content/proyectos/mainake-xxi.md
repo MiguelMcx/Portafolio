@@ -7,7 +7,7 @@ resumen: Web de una distribuidora de bebidas de Málaga, de principio a fin, con
 etiquetaDecision: Decisión
 decision: Web estática con Next.js, sin servidor que mantener, y SEO técnico y local con JSON-LD. Preparé también una versión con tienda online; el cliente prefirió mantener la web sin tienda.
 tags: [Next.js 15, React 19, TypeScript, Tailwind CSS, SEO]
-captura: ../../assets/img/mainake-xxi.png
+captura: ../../assets/img/mainake-xxi-1280.webp
 capturaAlt: Portada de la web de Mainake XXI, con una barra de bar de fondo
 demo: https://mainakexxi.es/
 destacado: true
