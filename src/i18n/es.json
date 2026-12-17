@@ -58,7 +58,7 @@
     "slowDemo": "La primera carga de la demo puede tardar hasta un minuto."
   },
   "lab": {
-    "intro": "Pruebo modelos en local y planifico proyectos con OpenSpec. Publico la carpeta openspec/ de cada proyecto para que se vea qué decido y qué implementa el agente.",
+    "intro": "Pruebo modelos en local y tengo un homelab para experimentar con servicios y proyectos propios. Planifico los proyectos con OpenSpec; cada uno publica su carpeta openspec/ para que se vea qué decidió Miguel y qué hizo el agente.",
     "terminalTitle": "equipos locales",
     "tps": "tok/s",
     "spec": "Ver spec",

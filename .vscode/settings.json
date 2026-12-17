@@ -1,0 +1,18 @@
+{
+  // Ocultar del explorador lo generado y lo que no se edita a mano
+  "files.exclude": {
+    "node_modules": true,
+    "dist": true,
+    ".astro": true,
+    "public/specs": true,
+    ".agents": true,
+    ".claude": true
+  },
+  // Agrupar los archivos de configuración de la raíz
+  "explorer.fileNesting.enabled": true,
+  "explorer.fileNesting.expand": false,
+  "explorer.fileNesting.patterns": {
+    "package.json": "package-lock.json, astro.config.mjs, tsconfig.json, wrangler.jsonc, .gitignore",
+    "README.md": "CLAUDE.md, AGENTS.md"
+  }
+}

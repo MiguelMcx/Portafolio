@@ -58,7 +58,7 @@
     "slowDemo": "The demo's first load can take up to a minute."
   },
   "lab": {
-    "intro": "I test models locally and plan projects with OpenSpec. I publish each project's openspec/ folder so you can see which decisions are mine and what the agent implements.",
+    "intro": "I test models locally and have a homelab for experimenting with services and personal projects. I plan projects with OpenSpec; each one publishes its openspec/ folder so you can see what Miguel decided and what the agent did.",
     "terminalTitle": "local machines",
     "tps": "tok/s",
     "spec": "View spec",
