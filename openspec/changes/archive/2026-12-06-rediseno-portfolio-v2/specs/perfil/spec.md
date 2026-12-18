@@ -19,7 +19,7 @@ La sección Experiencia MUST listar cada puesto desde la colección `experiencia
 
 #### Scenario: Orden
 - **WHEN** se renderiza la sección
-- **THEN** Rewe Digital (feb. – mar. 2026) aparece antes que ViewNext (mar. – may. 2025)
+- **THEN** Rewe Digital (feb. – may. 2026) aparece antes que ViewNext (abr. – jun. 2025)
 
 #### Scenario: Puesto en curso
 - **WHEN** una entrada no tiene fecha de fin
